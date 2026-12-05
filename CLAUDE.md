@@ -2,6 +2,17 @@
 
 This file provides guidance to Claude Code when working with this repository.
 
+## Shared standards (read first)
+
+@../exploring_standards/core.md
+@../exploring_standards/sites/software_development_tools.md
+
+These imports load the estate standards from the private `exploring_standards`
+repo, cloned beside this one. If they didn't load (not cloned on this machine),
+run `gh repo clone bradpenney/exploring_standards ../exploring_standards` before
+writing anything. The standards win over older wording in this file; `core.md`
+says which detail file to read for each kind of work (figures: `figures.md`).
+
 ## Repository Overview
 
 This is a Material for MkDocs site documenting essential tools for SREs and Platform Engineers—Git, JQ, YQ, terminal IDEs, and productivity tools. The site exists to **remove tool friction** so platform engineers can focus on their actual job: keeping systems running and building reliable infrastructure.
@@ -13,68 +24,10 @@ This is a Material for MkDocs site documenting essential tools for SREs and Plat
 - **Python Link**: These tools (Git, linters, editors) are essential for writing Python automation
 - **Kubernetes Link**: JQ/YQ and terminal skills are critical for K8s troubleshooting and manifest editing
 
-## Target Persona
+## Audience
 
-**CRITICAL: This site is for ACTIVE WORKING PROFESSIONALS.**
-
-This site serves platform engineers and SREs who are **currently employed** and managing production systems. These are professionals who need these tools to do their job better, not hobbyists or students learning to code for the first time.
-
-**Who they ARE:**
-
-- Platform engineers/SREs currently employed in the industry
-- Managing production systems, infrastructure, and platforms
-- Various backgrounds: former sysadmin → platform engineer, developer → SRE, DevOps engineer
-- Already understand operations, production environments, and infrastructure
-- Need these tools to work more efficiently and professionally
-
-**Who they are NOT:**
-
-- College students learning to code for the first time
-- Hobbyists teaching themselves programming with no industry experience
-- Junior developers in application development roles (unless transitioning to platform/SRE work)
-- People casually exploring "what is programming"
-
-**Tone Implications:**
-
-- Write colleague-to-colleague, not teacher-to-student
-- Respect their professional experience with systems and operations
-- Focus on work scenarios: production systems, team collaboration, incident response
-- Quick practical value - they need this working TODAY for their job
-- No condescension - they're professionals who happen to have a gap in tool knowledge
-
-**Who they are:** SRE or Platform Engineer responsible for keeping platforms stable and/or building integrations into platforms
-
-**Background:** May or may not have traditional software development background. Could be:
-
-- Former sysadmin learning infrastructure as code
-- Developer transitioning to platform/reliability work
-- DevOps engineer building CI/CD integrations
-- Platform engineer building internal tools and services
-
-**Their job:**
-
-- Maintain platform stability (uptime, performance, reliability)
-- Respond to incidents (on-call rotations, debugging under pressure)
-- Build integrations (APIs, data pipelines, automation)
-- Manage infrastructure as code (Terraform, Ansible, K8s manifests)
-- Work primarily in terminal environments (SSH, remote servers)
-
-**Core tool friction points:**
-
-- "I need to parse this JSON API response but `grep` isn't cutting it" (needs JQ)
-- "I'm editing YAML on a server with `nano` and made an indentation mistake" (needs Vim basics)
-- "I made a git mistake and I'm afraid to fix it" (needs Git confidence)
-- "My SSH connection dropped and I lost all my work" (needs tmux)
-- "I type the same 15 commands every deployment" (needs automation/aliases)
-
-**The transformation:** From fighting their tools → commanding their tools. Remove tool friction so they can focus on their actual job: keeping platforms running and building reliable systems.
-
-**Opening pattern:** Start with THEIR specific frustration → introduce the tool as the solution
-
-Example opening:
-> "It's 2am. The API is returning errors. You SSH into the server, curl the endpoint, and get back 500 lines of JSON. You squint at the terminal trying to find the error message buried somewhere in that wall of text. **This is why `jq` exists.**"
-
-**⚠️ Watch the formula, not just the topic (2026-07-28):** this immersive present-tense scenario is a different risk than "you've done X" (it's inviting the reader into a moment, not claiming their past), but it still bets they're willing to place themselves in it. Fine to keep as the incident-scenario device this site is built around — just don't let "you" load-bear a claim about the reader's specific history elsewhere in the article (that's the pattern eradicated site-wide 2026-07-28: see `feedback_hook_formula_not_reader_biography` in memory).
+This site's audience personas live in the private standards repo
+(`sites/software_development_tools.md`, imported above). This repo is public: don't restate them here.
 
 ## Site Structure
 
