@@ -124,15 +124,10 @@ Host internal-svc
 
 That `internal-svc` entry is doing real work: your client connects to the jump host first, then rides that connection to the private host on the other side, all in one `ssh internal-svc` command.
 
-```mermaid
-graph LR
-    You[Your Laptop] -->|ssh internal-svc| Jump[Jump Host]
-    Jump -->|tunnel| Target[internal-svc]
-
-    style You fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Jump fill:#d69e2e,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Target fill:#2f855a,stroke:#cbd5e0,stroke-width:2px,color:#fff
-```
+<figure markdown>
+![ProxyJump across three networks. From your laptop, ssh internal-svc first opens an SSH connection to jump-host, the one machine reachable from outside. The session to internal-svc, 192.168.1.50 on the private subnet, rides inside that first connection and is encrypted end to end: the jump host forwards the bytes but cannot read them.](../images/ssh_mastery/jump_host.svg){ width="900" }
+<figcaption>Two hops, one command, and nothing readable on the jump host.</figcaption>
+</figure>
 
 "Tunnel" here means exactly what it sounds like: your second connection, to `internal-svc`, doesn't open its own path to the private subnet — it rides inside the first connection, to the jump host, which is the only one that actually needed network access to both sides. None of this requires a manual two-step login; `ProxyJump` folds the hop into the one command. (`-L`, `-R`, and `-D` forwarding work the same way for non-SSH traffic — see [SSH Tunnels Explained](https://networking.bradpenney.io/essentials/tunneling/ssh_tunnels/) on the Networking site.) `IdentityFile` in the `prod-db` entry points at the key you set up in the last section, so each alias remembers which key goes with which host.
 

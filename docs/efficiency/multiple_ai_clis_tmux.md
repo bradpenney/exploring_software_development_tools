@@ -52,13 +52,10 @@ You need at least one AI CLI installed; the technique works with any combination
 
 Once at least one CLI is installed, the setup is nothing more than the pane mechanics from the last article, pointed at a new use: instead of one pane running `htop` and another tailing logs, each pane runs its own model, and you carry information between them by hand.
 
-```mermaid
-graph TD
-    You[You: describe the problem] --> PaneA[Pane 1: Model A]
-    PaneA -- "proposed diagnosis" --> You
-    You -- "paste the answer, ask 'what do you think?'" --> PaneB[Pane 2: Model B]
-    PaneB -- "agrees, disagrees, or adds a gap" --> You
-```
+<figure markdown>
+![Cross-checking with two AI command-line tools in tmux panes. 1, you describe the problem to Model A in pane 1; 2, it returns a proposed diagnosis; 3, you paste that answer into pane 2 and ask Model B what it thinks; 4, Model B agrees, disagrees, or adds a gap. Where the models disagree is where to look first.](../images/multiple_ai_clis_tmux/cross_check.svg){ width="900" }
+<figcaption>You carry each answer between panes, so every claim gets a second reading.</figcaption>
+</figure>
 
 The trick isn't a new tool — it's a discipline. Each pane is a separate process with its own context; nothing you say to Model A is visible to Model B unless you put it there yourself. That isolation is the entire point. You're not asking one assistant to double-check itself; you're asking a second, unrelated one to react to the first one's answer cold.
 

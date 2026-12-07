@@ -63,25 +63,10 @@ When you land on a server during an incident, run these in order. A command with
 
 That order isn't arbitrary — each check rules out one category before you move to the next:
 
-```mermaid
-graph TD
-    Start["System feels slow"] --> Load{"Load average above<br/>CPU core count?"}
-    Load -->|yes| CPU["CPU-bound<br/>htop, sort by CPU"]
-    Load -->|no| Mem{"'available' memory<br/>actually low?"}
-    Mem -->|yes| MemBound["Memory-bound<br/>free -h"]
-    Mem -->|no| Disk{"Disk near 100% full?"}
-    Disk -->|yes| DiskBound["Disk-bound<br/>df -h / du -sh"]
-    Disk -->|no| Net["Check the network<br/>ss -tulpn"]
-
-    style Start fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Load fill:#d69e2e,stroke:#cbd5e0,stroke-width:2px,color:#000
-    style Mem fill:#d69e2e,stroke:#cbd5e0,stroke-width:2px,color:#000
-    style Disk fill:#d69e2e,stroke:#cbd5e0,stroke-width:2px,color:#000
-    style CPU fill:#2f855a,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style MemBound fill:#2f855a,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style DiskBound fill:#2f855a,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Net fill:#2f855a,stroke:#cbd5e0,stroke-width:2px,color:#fff
-```
+<figure markdown>
+![The first 60 seconds when a system feels slow, as a cascade. Is the load average above the CPU core count? Yes: CPU-bound, use htop sorted by CPU. No: is available memory actually low? Yes: memory-bound, use free -h. No: is the disk near 100% full? Yes: disk-bound, use df -h and du -sh. No: check the network with ss -tulpn.](../images/terminal_diagnostics/first_60_seconds.svg){ width="900" }
+<figcaption>CPU, then memory, then disk, then network.</figcaption>
+</figure>
 
 ## Essential Diagnostic Tools
 

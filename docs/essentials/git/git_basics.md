@@ -170,16 +170,10 @@ This is where Git is different - and understanding why makes you dangerous (in a
 
 Let's understand these states properly:
 
-```mermaid
-graph TD
-    A[Modified<br/>Changes in working directory] -->|git add| B[Staged<br/>Changes ready to commit]
-    B -->|git commit| C[Committed<br/>Saved in repository history]
-    C -.->|git checkout| A
-
-    style A fill:#c53030,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style B fill:#d69e2e,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style C fill:#2f855a,stroke:#cbd5e0,stroke-width:2px,color:#fff
-```
+<figure markdown>
+![The three states of a change in Git. Modified: changes you made in the working directory. git add moves them to Staged, in the staging area, ready to commit. git commit moves them to Committed, saved in the repository's history. git checkout brings a committed version back into the working directory.](../../images/git_basics/three_states.svg){ width="900" }
+<figcaption>Modified, staged, committed: two commands move a change forward.</figcaption>
+</figure>
 
 <div class="grid cards" markdown>
 

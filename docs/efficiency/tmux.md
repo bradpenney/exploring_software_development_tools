@@ -68,25 +68,10 @@ If you're new to `tmux`, these three commands provide 90% of the value:
 
 `tmux` sits between your terminal emulator and the shell. It manages a **Server** that hosts multiple **Sessions**. Each session can have multiple **Windows**, and each window can be split into multiple **Panes**.
 
-```mermaid
-graph TD
-    Server[Tmux Server] --> SessionA[Session: Incident-123]
-    Server --> SessionB[Session: Maintenance]
-
-    SessionA --> Win1[Window 1: Logs]
-    SessionA --> Win2[Window 2: Editor]
-
-    Win1 --> Pane1[Pane: tail -f access.log]
-    Win1 --> Pane2[Pane: htop]
-
-    style Server fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style SessionA fill:#d69e2e,stroke:#cbd5e0,stroke-width:2px,color:#000
-    style SessionB fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Win1 fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Win2 fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Pane1 fill:#2f855a,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Pane2 fill:#2f855a,stroke:#cbd5e0,stroke-width:2px,color:#fff
-```
+<figure markdown>
+![tmux as nested containers. A tmux server, which keeps running when you disconnect, holds two sessions: Incident-123 and Maintenance. Session Incident-123 holds Window 1: Logs and Window 2: Editor. Window 1 is split into two panes, one running tail -f access.log and one running htop. One session per task: detach from one, attach to another.](../images/tmux/nesting.svg){ width="900" }
+<figcaption>Server, session, window, pane: each one contains the next.</figcaption>
+</figure>
 
 ## The Prefix Key
 

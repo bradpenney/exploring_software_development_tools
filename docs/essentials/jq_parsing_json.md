@@ -100,19 +100,10 @@ cat pods.json | jq '.items[] | select(.status.phase == "Running") | .metadata.na
 
 `jq` operates on a stream of JSON entities. It takes an input, applies a **filter**, and sends the result to standard output.
 
-```mermaid
-graph TD
-    Input[JSON Input<br/>from API/file/pipe]
-    Filter["JQ Filter<br/>e.g., .items[]"]
-    Output[Transformed<br/>JSON/Text]
-
-    Input --> Filter
-    Filter --> Output
-
-    style Input fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Filter fill:#2f855a,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Output fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-```
+<figure markdown>
+![jq in three parts, with illustrative data. The JSON input, from an API, a file or a pipe, holds an items array of two objects, web-1 Running and web-2 Pending. The filter .items().name streams each element and picks its name field. The output is "web-1" and "web-2"; add -r for raw text.](../images/jq_parsing_json/filter.svg){ width="900" }
+<figcaption>Input, filter, output: every jq command has this shape.</figcaption>
+</figure>
 
 Three filters cover most of what you'll type in your first week with `jq`:
 

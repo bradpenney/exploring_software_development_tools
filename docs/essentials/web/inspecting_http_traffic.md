@@ -88,19 +88,10 @@ $ curl -v https://api.example.com/orders
 
 The lesson: the body said "token expired," but the *headers* (`WWW-Authenticate`, the `401` status) told the real story. Most API debugging lives above the body — five layers deep before you ever reach it:
 
-```mermaid
-graph TD
-    DNS["DNS lookup"] --> TLS["TLS handshake<br/>+ certificate"]
-    TLS --> Sent["Headers curl sent (>)"]
-    Sent --> Recv["Status + headers received (<)"]
-    Recv --> Body["Response body"]
-
-    style DNS fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style TLS fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Sent fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Recv fill:#d69e2e,stroke:#cbd5e0,stroke-width:2px,color:#000
-    style Body fill:#2f855a,stroke:#cbd5e0,stroke-width:2px,color:#fff
-```
+<figure markdown>
+![The five layers of an HTTP request as curl -v shows them, each with a line from the example: 1, DNS lookup, Trying 203.0.113.10:443; 2, TLS handshake and certificate, Server certificate: CN=api.example.com; 3, the headers curl sent, marked >, such as Authorization: Bearer abc123; 4, the status and headers received, marked <, such as WWW-Authenticate: Bearer error="invalid_token", the real answer: a 401 and why; 5, the response body, {"error":"token expired"}, which is all a plain curl shows.](../../images/inspecting_http_traffic/layers.svg){ width="900" }
+<figcaption>Five layers, and the answer to this 401 sits in layer four.</figcaption>
+</figure>
 
 `-v` shows every layer; a plain response only ever shows the last one.
 

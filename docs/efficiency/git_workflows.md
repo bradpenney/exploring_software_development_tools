@@ -44,19 +44,10 @@ In Platform Engineering, we don't just use Git to save code; we use it to coordi
 
 This is the industry standard for managing infrastructure changes. It prioritizes peer review and automated testing (CI) before any change touches production.
 
-```mermaid
-graph LR
-    Main[main branch] -- "git checkout -b" --> Feature[feature/fix-lb-rule]
-    Feature -- "git commit" --> Feature
-    Feature -- "PR / Plan" --> Review{Peer Review}
-    Review -- "Approve" --> Main
-    Main -- "CD / Apply" --> Prod((Production))
-
-    style Main fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Feature fill:#d69e2e,stroke:#cbd5e0,stroke-width:2px,color:#000
-    style Review fill:#d69e2e,stroke:#cbd5e0,stroke-width:2px,color:#000
-    style Prod fill:#2f855a,stroke:#cbd5e0,stroke-width:2px,color:#fff
-```
+<figure markdown>
+![The feature branch workflow for infrastructure. A branch, feature/fix-lb-rule, is created from main with git checkout -b and collects commits. A pull request shows the plan for peer review; on approval it merges to main, and CD applies it to production. The plan is reviewed in the PR; only a merge to main can apply it.](../images/git_workflows/feature_branch.svg){ width="900" }
+<figcaption>Review happens on the branch; production changes only from main.</figcaption>
+</figure>
 
 ## Quick Start: The 5-Step Workflow
 

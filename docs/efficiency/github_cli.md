@@ -69,17 +69,10 @@ Then authenticate once — this is the first step in Quick Start below.
 
 Four commands, one continuous loop, no browser tab required:
 
-```mermaid
-graph LR
-    Auth["gh auth login"] --> Create["gh pr create"]
-    Create --> Watch["gh run watch"]
-    Watch --> Merge["gh pr merge"]
-
-    style Auth fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Create fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Watch fill:#d69e2e,stroke:#cbd5e0,stroke-width:2px,color:#000
-    style Merge fill:#2f855a,stroke:#cbd5e0,stroke-width:2px,color:#fff
-```
+<figure markdown>
+![The GitHub CLI loop: gh auth login, once per machine; gh pr create to open the pull request; gh run watch to follow CI live; gh pr merge to ship it; then back to gh pr create for the next change.](../images/github_cli/loop.svg){ width="900" }
+<figcaption>Authenticate once, then loop: create, watch, merge.</figcaption>
+</figure>
 
 ## Why GitHub CLI Matters for Platform Work
 

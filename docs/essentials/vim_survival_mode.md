@@ -34,20 +34,10 @@ Vim is a ubiquitous text editor available on almost every Unix-like system — i
 
 Vim is not like Notepad or VS Code. It is **modal**. It has different "modes" for different tasks.
 
-```mermaid
-graph LR
-    N[Normal Mode] -- "i" --> I[Insert Mode]
-    I -- "Esc" --> N
-    N -- ":" --> C[Command Mode]
-    C -- "Enter/Esc" --> N
-    N -- "v" --> V[Visual Mode]
-    V -- "Esc" --> N
-
-    style N fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style I fill:#d69e2e,stroke:#cbd5e0,stroke-width:2px,color:#000
-    style C fill:#2f855a,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style V fill:#d69e2e,stroke:#cbd5e0,stroke-width:2px,color:#000
-```
+<figure markdown>
+![Vim's modes around Normal mode, where you move, delete and copy. Press i to enter Insert mode and type text; press : to enter Command mode for :w, :q, :wq and :q!; press v to enter Visual mode and select text. Esc returns to Normal from each, and Enter also leaves Command mode. Lost? Press Esc, then you are in Normal mode.](../images/vim_survival_mode/modes.svg){ width="900" }
+<figcaption>Normal mode is home; Esc always leads back to it.</figcaption>
+</figure>
 
 1.  **Normal Mode**: For moving around and deleting text. **This is the default.**
 2.  **Insert Mode**: For actually typing text.

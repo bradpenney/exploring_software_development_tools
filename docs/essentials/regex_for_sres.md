@@ -45,17 +45,10 @@ If you know these characters, you can solve 80% of your log-searching problems.
 
 Which tool you reach for depends on what you're actually trying to do with the match:
 
-```mermaid
-graph TD
-    Task["What are you doing?"] -->|"Finding lines"| Grep["grep -E 'pattern'"]
-    Task -->|"Transforming text"| Sed["sed -E 's/pattern/replacement/'"]
-    Task -->|"Extracting one piece"| Capture["Capture groups: '( )'"]
-
-    style Task fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Grep fill:#2f855a,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Sed fill:#2f855a,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Capture fill:#2f855a,stroke:#cbd5e0,stroke-width:2px,color:#fff
-```
+<figure markdown>
+![Choosing a regex tool by task. Finding lines: grep -E with a pattern prints every matching line. Transforming text: sed -E with s/pattern/replacement/ rewrites each match. Extracting one piece: capture groups, written with parentheses, keep just the part you need.](../images/regex_for_sres/choose_tool.svg){ width="900" }
+<figcaption>The task picks the tool; the pattern syntax is shared.</figcaption>
+</figure>
 
 ## Why Regex Matters for Platform Work
 

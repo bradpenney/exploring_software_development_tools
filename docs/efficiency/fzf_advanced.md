@@ -63,27 +63,10 @@ Basic history searching (`Ctrl+r`) is most people's first and only use of `fzf`.
 
 The same primitive sits in front of almost any list you'd otherwise scroll through by hand:
 
-```mermaid
-graph LR
-    Files["File names"] --> FZF{{"fzf"}}
-    Procs["Process list"] --> FZF
-    Branches["Git branches"] --> FZF
-    Pods["Pod names"] --> FZF
-    FZF --> Open["Open in editor"]
-    FZF --> Kill["Kill selected"]
-    FZF --> Checkout["Checkout branch"]
-    FZF --> Logs["Tail logs"]
-
-    style Files fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Procs fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Branches fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Pods fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style FZF fill:#d69e2e,stroke:#cbd5e0,stroke-width:2px,color:#000
-    style Open fill:#2f855a,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Kill fill:#2f855a,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Checkout fill:#2f855a,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Logs fill:#2f855a,stroke:#cbd5e0,stroke-width:2px,color:#fff
-```
+<figure markdown>
+![fzf as a hub. Any list on standard input, such as file names, the process list, git branches or pod names, flows into one fuzzy filter: type a few letters and pick. The selection is piped onward to an action: open in editor, kill the selected process, check out the branch, or tail the pod's logs.](../images/fzf_advanced/one_filter.svg){ width="900" }
+<figcaption>Any list in, any action out, one filter in the middle.</figcaption>
+</figure>
 
 Every alias and scenario below is the same shape: pipe a list in, get one selection out, hand it to the next command.
 

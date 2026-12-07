@@ -86,17 +86,10 @@ yq eval-all 'select(fileIndex == 0) * select(fileIndex == 1)' base.yaml overlay.
 
 That last one is the pattern worth internalizing — a base config and an environment-specific overlay merge into one result, the same shape whether you're reconciling two files by hand or reading how a templating tool does it for you:
 
-```mermaid
-graph LR
-    Base["base.yaml"] --> Merge{{"eval-all<br/>select(0) * select(1)"}}
-    Overlay["overlay.yaml"] --> Merge
-    Merge --> Result["Merged config"]
-
-    style Base fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Overlay fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Merge fill:#d69e2e,stroke:#cbd5e0,stroke-width:2px,color:#000
-    style Result fill:#2f855a,stroke:#cbd5e0,stroke-width:2px,color:#fff
-```
+<figure markdown>
+![Merging YAML with yq, with illustrative contents. base.yaml sets replicas: 1, image: app:1.4 and logLevel: info. overlay.yaml sets replicas: 3 and logLevel: debug. yq eval-all with select(0) * select(1) merges them into one config: replicas: 3 and logLevel: debug from the overlay, image: app:1.4 from the base. The * operator merges deeply, and on a conflict the right-hand file wins.](../images/yq_wrangling_yaml/merge.svg){ width="900" }
+<figcaption>Keys only the base sets survive; keys both set take the overlay value.</figcaption>
+</figure>
 
 ## Why YQ Matters for Platform Work
 

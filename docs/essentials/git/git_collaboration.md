@@ -52,17 +52,10 @@ A **remote repository** is a version of your project hosted on a server (GitHub,
 
 **The workflow:**
 
-```mermaid
-graph TD
-    A[Remote Repository<br/>GitHub/GitLab] -->|git clone| B[Your Local Copy]
-    B -->|git add + commit| C[Local Changes]
-    C -->|git push| A
-    A -->|git pull| B
-
-    style A fill:#2f855a,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style B fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style C fill:#d69e2e,stroke:#cbd5e0,stroke-width:2px,color:#fff
-```
+<figure markdown>
+![The remote loop. A remote repository on GitHub or GitLab is the shared copy. git clone, once, and git pull, daily, bring it down to your local copy; git add and git commit turn your edits into local commits; git push sends them back up to the remote.](../../images/git_collaboration/remote_loop.svg){ width="900" }
+<figcaption>Clone once; after that, pull brings work down and push sends yours up.</figcaption>
+</figure>
 
 ## Getting Started: Two Common Scenarios
 
@@ -184,24 +177,10 @@ The exact steps depend on where your team hosts its Git server — the underlyin
 
 Professional collaboration with Git follows a rhythm: **sync main, create branch, work, commit, push branch**. Here's the visual workflow:
 
-```mermaid
-graph TD
-    A[Sync main<br/>git pull origin main] --> B[Create your branch<br/>git checkout -b feature/name]
-    B --> C[Work and commit<br/>Edit files, git add, git commit]
-    C --> D[Push your branch<br/>git push origin feature/name]
-    D --> E[Open Pull Request<br/>On GitHub/GitLab]
-    E --> F[Code Review<br/>Teammates review]
-    F --> G[Merge to main<br/>PR approved and merged]
-    G -.-> A
-
-    style A fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style B fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style C fill:#d69e2e,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style D fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style E fill:#4a5568,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style F fill:#4a5568,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style G fill:#2f855a,stroke:#cbd5e0,stroke-width:2px,color:#fff
-```
+<figure markdown>
+![The daily collaboration cycle in seven steps around a loop: 1, sync main with git pull origin main; 2, create your branch with git checkout -b feature/name; 3, work and commit with git add and git commit; 4, push your branch with git push origin feature/name; 5, open a pull request on GitHub or GitLab; 6, code review by teammates; 7, merge to main once approved. Then sync main again and start the next change.](../../images/git_collaboration/daily_cycle.svg){ width="900" }
+<figcaption>Seven steps per change, and every change starts from a fresh main.</figcaption>
+</figure>
 
 !!! warning "Never Commit Directly to Main"
     In professional environments, `main` is protected. You work on your own branch and merge to `main` via pull requests. Direct commits to `main` are bad practice.
