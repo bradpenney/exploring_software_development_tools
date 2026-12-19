@@ -1,7 +1,7 @@
 ---
 date: "2026-08-05 10:15"
 title: "Vim Survival Mode: The Bare Essentials"
-description: "You're SSH'd into a server with only vi available. Four commands — insert, escape, save, quit — get you in, fixed, and out without needing the rest of Vim's legendary learning curve."
+description: "When vi is the only editor on a server, four steps (insert, escape, save, quit) get a fix in and out, without the rest of Vim's learning curve."
 ---
 
 # Vim Survival Mode
@@ -26,13 +26,13 @@ description: "You're SSH'd into a server with only vi available. Four commands �
     </div>
 <!-- PATHWAY_ROADMAP:END -->
 
-You're SSH'd into a production server. You need to fix a critical config error. You type `vi config.yaml` and suddenly you're in a world where the arrow keys don't work quite right, and you can't even figure out how to type. **Don't panic.**
+On a remote server, the editor that's installed is usually `vi`: often Vim itself, sometimes a minimal build (`vim-tiny`, BusyBox `vi`) that behaves the same for the basics. Opened cold, it seems broken: typed letters run commands instead of appearing, and there's no visible way out. **That's modal editing, and five minutes of it is enough.**
 
-Vim is a ubiquitous text editor available on almost every Unix-like system — it's the one editor you can count on being there with no install step, which is exactly why it's worth four minutes of survival training even if you'll never use it as a daily driver. (On a stripped-down container image it's occasionally missing; `apt-get install vim` or `apk add vim` gets it back.) While it has a legendary learning curve, SREs only need a handful of commands to be dangerous. This is "Survival Mode" — the bare essentials to get in, fix the problem, and get out.
+Vi (and its successor Vim) ships with almost every Unix-like system, which is why it's worth knowing even for people who never use it daily. (Minimal container images may have no editor at all; there, change the image or its configuration instead of editing a running container.) This page covers the modes, the four-step survival sequence, a few motions and edits, and one realistic hotfix from open to reload.
 
 ## The Most Important Rule: Modal Editing
 
-Vim is not like Notepad or VS Code. It is **modal**. It has different "modes" for different tasks.
+Unlike Notepad or VS Code, Vim is **modal**: the same key does different things depending on the current mode.
 
 <figure markdown>
 ![Vim's modes around Normal mode, where you move, delete and copy. Press i to enter Insert mode and type text; press : to enter Command mode for :w, :q, :wq and :q!; press v to enter Visual mode and select text. Esc returns to Normal from each, and Enter also leaves Command mode. Lost? Press Esc, then you are in Normal mode.](../images/vim_survival_mode/modes.svg){ width="900" }
@@ -41,11 +41,11 @@ Vim is not like Notepad or VS Code. It is **modal**. It has different "modes" fo
 
 1.  **Normal Mode**: For moving around and deleting text. **This is the default.**
 2.  **Insert Mode**: For actually typing text.
-3.  **Command Mode**: For saving, quitting, and other editor-wide actions.
+3.  **Command Mode** (Vim's docs say "Command-line mode"): For saving, quitting, and other editor-wide actions, typed after `:`.
 
 ## Quick Start: Get Productive in 5 Minutes
 
-If you remember nothing else, remember these four steps:
+These four steps are the whole survival kit:
 
 1.  **Get in**: `vi <filename>`
 2.  **Type stuff**: Press `i` (to enter Insert Mode), then type your changes.
@@ -54,7 +54,7 @@ If you remember nothing else, remember these four steps:
 
 ## Essential Motions
 
-In Normal Mode, your keyboard becomes a navigation tool.
+In Normal Mode, letter keys move the cursor and edit text instead of typing it:
 
 <div class="grid cards" markdown>
 
@@ -62,7 +62,7 @@ In Normal Mode, your keyboard becomes a navigation tool.
 
     ---
 
-    **Why it matters:** You can move faster than using arrow keys (which might not even work in some terminal configurations).
+    **Why it matters:** These keys work in every `vi`, including the minimal builds where arrow keys misbehave.
 
     - `h` (left), `j` (down), `k` (up), `l` (right)
     - `w`: Move forward one word
@@ -72,7 +72,7 @@ In Normal Mode, your keyboard becomes a navigation tool.
 
     ---
 
-    **Why it matters:** Useful for large config files or long logs.
+    **Why it matters:** They cross a large config file or long log in one keystroke.
 
     - `gg`: Go to the top of the file
     - `G`: Go to the bottom of the file
@@ -83,7 +83,7 @@ In Normal Mode, your keyboard becomes a navigation tool.
 
     ---
 
-    **Why it matters:** Fixing mistakes without entering Insert Mode.
+    **Why it matters:** They fix mistakes without entering Insert Mode.
 
     - `x`: Delete a single character
     - `dd`: Delete the entire line
@@ -93,26 +93,27 @@ In Normal Mode, your keyboard becomes a navigation tool.
 
 ## Why Vim Matters for Platform Work
 
-As an SRE, you often work on "headless" systems (no GUI) or remote servers via SSH. Vim is the one tool you can guarantee will be there. Mastering survival mode means you're never "stuck" in a terminal environment.
+Platform work happens on headless servers (no graphical interface) reached over SSH, where `vi` is almost always present and nothing else may be. Knowing the survival sequence means no editor is ever a blocker. Vim also appears unannounced: `git commit` without `-m`, `crontab -e`, `kubectl edit`, and `visudo` all open the default editor, which is often `vi`.
 
 ### Common Scenarios
 
+Three tasks cover most survival-mode use:
+
 === ":material-alert: Hotfix in Production"
 
-    Nginx is throwing 502s over a typo in the config, and the fix is one line:
+    A reverse proxy returns `502 Bad Gateway` because its `proxy_pass` line points at port `8081` while the app listens on `8080`, and the fix is one character:
 
-    1. `vi /etc/nginx/nginx.conf`
-    2. `/server_name` (Search for the config line)
-    3. `i` (Enter insert mode)
-    4. Fix the typo
-    5. `Esc`
-    6. `:wq` (Save and quit)
+    1. `sudo vi /etc/nginx/conf.d/app.conf`
+    2. `/proxy_pass` then `Enter` (search for the line)
+    3. Move the cursor onto the wrong digit and press `r` then `0` (replace one character, staying in Normal Mode)
+    4. `:wq` (save and quit)
+    5. `sudo nginx -t && sudo systemctl reload nginx` (validate the syntax, then load the new config; saving the file alone changes nothing)
 
-    This gets you out of the immediate fire — it is not *the* fix. The moment it's out, make the identical edit in the git-tracked source, commit it, and let your pipeline apply it normally. If the reconciler runs before you do that, your hand edit gets overwritten — that's a feature, not a bug: it's exactly what stops a break-glass edit from becoming permanent, undocumented drift.
+    This ends the immediate outage; it isn't the fix of record. Make the identical edit in the Git-tracked source, commit it, and let the pipeline apply it. If configuration management runs first, it overwrites the hand edit, which is the point: a break-glass edit shouldn't become permanent, undocumented drift.
 
 === ":material-text-search: Searching Logs"
 
-    When viewing a large file in Vim:
+    In a large file, search instead of scrolling:
 
     - `/pattern`: Search forward for "pattern"
     - `?pattern`: Search backward
@@ -121,7 +122,7 @@ As an SRE, you often work on "headless" systems (no GUI) or remote servers via S
 
 === ":material-content-copy: Copy/Paste (Vim Style)"
 
-    Vim calls it "yanking," not copying, but it works the same way:
+    Vim calls copying "yanking" and pasting "putting":
 
     - `yy`: "Yank" (copy) a line
     - `p`: "Put" (paste) after the cursor
@@ -133,15 +134,15 @@ As an SRE, you often work on "headless" systems (no GUI) or remote servers via S
 
     You've typed a bunch of random keys and now Vim is beeping at you and showing weird symbols. How do you get back to a clean state where you can quit?
 
-    ??? tip "Answer"
+    ??? tip "Solution"
 
-        Press `Esc` multiple times. This ensures you are in **Normal Mode**. From there, you can type `:q!` to quit without saving any of the accidental changes you might have made.
+        Press `Esc` a couple of times, which always ends in **Normal Mode**. Then type `:q!` and `Enter` to quit, discarding every change since the last save. (If you'd saved accidental edits, reopen the file and press `u` to undo them, or restore it from Git.)
 
 ??? question "Practice Problem 2: Deleting Text"
 
     You need to remove 5 lines of a config file. What's the fastest way to do it in Normal Mode?
 
-    ??? tip "Answer"
+    ??? tip "Solution"
 
         Type `5dd`. In Vim, many commands can be preceded by a number to repeat the action that many times. `dd` deletes a line, so `5dd` deletes five.
 
@@ -156,20 +157,24 @@ As an SRE, you often work on "headless" systems (no GUI) or remote servers via S
 | `:wq` | Save and Quit |
 | `:q!` | Quit without saving |
 | `/text` | Search for "text" |
+| `u` | Undo the last change |
 
 ## What's Next
 
-If you're following the [Debugging With Nothing But a Terminal](https://bradpenney.io/pathways/nothing-but-a-terminal) pathway, the next step is **[Terminal Multiplexing with tmux](../efficiency/tmux.md)** — editing one file with `vi` is the smallest unit of terminal work, and the next step up is not losing your whole session when the connection to that file drops.
+- **[Terminal Multiplexing with tmux](../efficiency/tmux.md)** — keeping a terminal session alive when the SSH connection drops.
 
 ## Further Reading
 
 ### Official Documentation
-- `vimtutor` - Run this command in your terminal for an interactive 15-minute tutorial.
+
+- `vimtutor` - Run this command in a terminal for an interactive tutorial of about 30 minutes, shipped with Vim.
 - [Vim Help](https://vimhelp.org/) - Online version of Vim's internal documentation.
 
 ### Related Tools & Alternatives
-- [NeoVim](https://neovim.io/) - A modern fork of Vim with better defaults and extensibility.
+
+- [Neovim](https://neovim.io/) - A fork of Vim with modern defaults and Lua configuration.
 - [Nano](https://www.nano-editor.org/) - A simpler, non-modal terminal editor (but not always installed).
 
 ### Deep Dives
+
 - [Vim Adventures](https://vim-adventures.com/) - A game that teaches Vim motions.

@@ -1,7 +1,7 @@
 ---
 date: "2026-08-05 10:30"
 title: "Terminal Multiplexing with tmux"
-description: "tmux keeps a session alive on the server even when your connection breaks — sessions, windows, and panes for incident war rooms, connection resilience, and shared troubleshooting."
+description: "tmux keeps a session alive on the server when the connection breaks: sessions, windows and panes for risky operations, incident layouts, and shared debugging."
 ---
 
 # Terminal Multiplexing with tmux
@@ -26,11 +26,13 @@ description: "tmux keeps a session alive on the server even when your connection
     </div>
 <!-- PATHWAY_ROADMAP:END -->
 
-Your SSH connection just dropped during a long-running database migration. Without a multiplexer, your session is gone, and the process might be in an unknown state. With `tmux`, you just reconnect and pick up exactly where you left off. **This is why `tmux` is a non-negotiable tool for SREs.**
+When an SSH connection drops during a long-running database migration, the shell it was running in usually goes with it, and the migration may be killed partway through. Inside `tmux`, the migration keeps running, and reconnecting picks up the same terminal mid-command. **That's why risky operations belong inside a multiplexer.**
 
-`tmux` (Terminal Multiplexer) lets you manage multiple terminal sessions from a single window. More importantly, it keeps those sessions alive on the server even if your connection breaks.
+`tmux` (terminal multiplexer) runs terminal sessions inside a server process on the remote machine, so they survive the connection that started them, and divides one terminal into windows and panes. This page covers installation, the three commands that matter most, how sessions, windows and panes nest, the prefix-key shortcuts, and three working scenarios.
 
 ## Installation
+
+`tmux` is packaged everywhere; install it on the servers you connect to, since that's where sessions need to survive:
 
 === ":material-linux: Linux"
 
@@ -58,7 +60,7 @@ Your SSH connection just dropped during a long-running database migration. Witho
 
 ## Quick Start: The 3-Command Survival Guide
 
-If you're new to `tmux`, these three commands provide 90% of the value:
+Three commands deliver most of the value:
 
 1.  **Start a session**: `tmux new -s my-work`
 2.  **Detach (Leave it running)**: Press `Ctrl+b` then `d`
@@ -66,7 +68,7 @@ If you're new to `tmux`, these three commands provide 90% of the value:
 
 ## How Tmux Works
 
-`tmux` sits between your terminal emulator and the shell. It manages a **Server** that hosts multiple **Sessions**. Each session can have multiple **Windows**, and each window can be split into multiple **Panes**.
+`tmux` sits between the terminal emulator and the shell. A **server** process hosts **sessions**; each session holds **windows** (like tabs), and each window can be split into **panes**. The shells are children of the `tmux` server, not of the SSH connection, which is why they outlive it.
 
 <figure markdown>
 ![tmux as nested containers. A tmux server, which keeps running when you disconnect, holds two sessions: Incident-123 and Maintenance. Session Incident-123 holds Window 1: Logs and Window 2: Editor. Window 1 is split into two panes, one running tail -f access.log and one running htop. One session per task: detach from one, attach to another.](../images/tmux/nesting.svg){ width="900" }
@@ -75,7 +77,7 @@ If you're new to `tmux`, these three commands provide 90% of the value:
 
 ## The Prefix Key
 
-Most `tmux` commands are triggered by a **Prefix**. By default, this is `Ctrl+b`. You press the prefix, release it, and then press the command key.
+Most `tmux` shortcuts start with a **prefix**, `Ctrl+b` by default: press the prefix, release it, then press the command key. "Split" names are a common source of confusion, so this page names them by result:
 
 <div class="grid cards" markdown>
 
@@ -83,7 +85,7 @@ Most `tmux` commands are triggered by a **Prefix**. By default, this is `Ctrl+b`
 
     ---
 
-    **Why it matters:** Keep different tasks (logging, editing, monitoring) in separate "tabs" within one SSH session.
+    **Why it matters:** Different tasks (logs, editing, monitoring) get separate "tabs" within one SSH session.
 
     - `Prefix` + `c`: Create a new window
     - `Prefix` + `n` / `p`: Next/Previous window
@@ -93,10 +95,10 @@ Most `tmux` commands are triggered by a **Prefix**. By default, this is `Ctrl+b`
 
     ---
 
-    **Why it matters:** Watch logs and run commands side-by-side in the same view.
+    **Why it matters:** Logs and a working shell sit side by side in the same view.
 
-    - `Prefix` + `"`: Split horizontally
-    - `Prefix` + `%`: Split vertically
+    - `Prefix` + `%`: Split side by side (left and right; `split-window -h`)
+    - `Prefix` + `"`: Split stacked (top and bottom; `split-window -v`)
     - `Prefix` + `Arrow Keys`: Move between panes
     - `Prefix` + `z`: Zoom (maximize) the current pane
 
@@ -104,7 +106,7 @@ Most `tmux` commands are triggered by a **Prefix**. By default, this is `Ctrl+b`
 
     ---
 
-    **Why it matters:** Persist your work across reboots or connection drops.
+    **Why it matters:** Work persists across dropped connections and closed laptops (not server reboots: the `tmux` server dies with the machine).
 
     - `tmux ls`: List running sessions
     - `tmux attach`: Reconnect to the last session
@@ -114,13 +116,13 @@ Most `tmux` commands are triggered by a **Prefix**. By default, this is `Ctrl+b`
 
 ## Why Tmux Matters for Platform Work
 
-For an SRE, `tmux` is about **resilience and multitasking**.
+For platform work, `tmux` provides **resilience** (work survives the connection) and **multitasking** (several views at once), and each shows up in a common scenario:
 
 ### Common Scenarios
 
 === ":material-wifi-off: Connection Resilience"
 
-    When performing risky operations (like upgrading a kernel or migrating a database), always run them inside a `tmux` session. If your VPN drops or your Wi-Fi flutters, the operation continues safely on the server — reconnect and you're looking at the same terminal, mid-command.
+    Run risky operations (a package upgrade, a database migration) inside a `tmux` session. If the VPN drops or the Wi-Fi flutters, the operation continues on the server; reconnect and the same terminal is there, mid-command.
 
     ```bash title="Protect a Risky Operation from a Dropped Connection" linenums="1"
     tmux new -s migration
@@ -131,30 +133,37 @@ For an SRE, `tmux` is about **resilience and multitasking**.
 
 === ":material-monitor-dashboard: Incident War Room"
 
-    Split your screen into four quadrants — logs, resource usage, cluster state, and a free shell for troubleshooting:
+    Split one window into four quadrants (logs, resource usage, cluster state, and a free shell):
 
     - **Top Left**: `tail -f` the error logs
     - **Top Right**: `htop` for system resources
     - **Bottom Left**: `kubectl get pods -w`
     - **Bottom Right**: A shell for active troubleshooting
 
-    ```bash title="Start the Layout" linenums="1"
-    tmux new -s incident-123
-    tmux split-window -h
-    tmux split-window -v
+    ```bash title="Build the Four-Pane Layout" linenums="1"
+    tmux new -d -s incident-123                 # (1)!
+    tmux split-window -h -t incident-123        # (2)!
+    tmux split-window -v -t incident-123        # (3)!
+    tmux split-window -v -t incident-123:0.0    # (4)!
+    tmux attach -t incident-123
     ```
 
-    That's the first two cuts; see [Multiple AI CLIs, One tmux Session](multiple_ai_clis_tmux.md) for the pane-splitting mechanics that take you the rest of the way to four. A common variant once you're past initial triage: swap one quadrant for an AI CLI to sanity-check a hypothesis while the other three keep watching the system.
+    1. Create the session detached (`-d`), so the following commands can shape it before attaching.
+    2. Split side by side: left and right halves.
+    3. Split the active (right) pane top and bottom: three panes so far.
+    4. Split pane 0 (the left half) top and bottom: four quadrants.
+
+    Type each pane's command after attaching, or pass it as the last argument to `split-window`. [Multiple AI CLIs, One tmux Session](multiple_ai_clis_tmux.md) uses the same mechanics to put AI assistants side by side.
 
 === ":material-account-group: Shared Troubleshooting"
 
-    Two people can attach to the same `tmux` session on a server. This is a "poor man's screen sharing" that is incredibly effective for remote pair-debugging without any special software.
+    Two people logged into the same server account can attach to the same `tmux` session and see each other's typing in real time: screen sharing for pair-debugging, with no extra software.
 
     ```bash title="Attach to a Shared Session" linenums="1"
     tmux attach -t shared-debug
     ```
 
-    Both people run this against the same session name — whatever either of you types, the other sees in real time.
+    Both run this against the same session name. `tmux attach -r` attaches read-only, for someone who should watch but not type. Sharing across *different* accounts needs the server socket opened up (`server-access` in `tmux` 3.3 and later); keep in mind that anyone attached can type into a root shell if one is open.
 
 ## Practice Problems
 
@@ -162,17 +171,17 @@ For an SRE, `tmux` is about **resilience and multitasking**.
 
     You're inside `tmux` and everything is frozen. How do you kill the entire session and get back to your normal shell?
 
-    ??? tip "Answer"
+    ??? tip "Solution"
 
-        Type `exit` in every pane, or use the command `Prefix` + `:kill-session` followed by `Enter`. If you're completely stuck, you can run `tmux kill-server` from *outside* `tmux` in another terminal.
+        Press `Prefix` + `:`, type `kill-session`, and press `Enter`; this ends the session and every program in it. If the session doesn't respond at all, run `tmux kill-session -t <name>` from another terminal. `tmux kill-server` also works, but it ends *every* session on that server, including other people's work under the same account.
 
 ??? question "Practice Problem 2: Finding Your Way"
 
     You have 10 windows open in a session and forgot which one has your editor. What's the fastest way to see a list of all windows and pick one?
 
-    ??? tip "Answer"
+    ??? tip "Solution"
 
-        Press `Prefix` + `w`. This opens an interactive, searchable list of all windows and panes. You can use the arrow keys to navigate and `Enter` to switch to the selected one.
+        Press `Prefix` + `w`. This opens an interactive tree of sessions and windows, with a preview of each. Use the arrow keys to navigate and `Enter` to switch. Naming windows as you create them (`Prefix` + `,` renames the current one) makes the list readable.
 
 ## Key Takeaways
 
@@ -182,23 +191,27 @@ For an SRE, `tmux` is about **resilience and multitasking**.
 | **New Session** | `tmux new -s <name>` |
 | **Detach** | `Prefix` + `d` |
 | **Attach** | `tmux attach -t <name>` |
-| **Split Vertically** | `Prefix` + `%` |
-| **Split Horizontally** | `Prefix` + `"` |
+| **Split side by side** | `Prefix` + `%` (`split-window -h`) |
+| **Split stacked** | `Prefix` + `"` (`split-window -v`) |
 | **Zoom Pane** | `Prefix` + `z` |
 
 ## What's Next
 
-If you're following the [Debugging With Nothing But a Terminal](https://bradpenney.io/pathways/nothing-but-a-terminal) pathway, the next step is **[FZF Mastery](fzf_advanced.md)** — panes and windows solve where things run, fzf solves picking what to run them on, without memorizing exact pod, branch, or file names.
+- **[FZF Mastery: The Interactive Glue](fzf_advanced.md)** — picking pods, branches and files to act on without typing exact names.
+- **[Multiple AI CLIs, One tmux Session](multiple_ai_clis_tmux.md)** — the same pane mechanics, applied to cross-checking AI assistants.
 
 ## Further Reading
 
 ### Official Documentation
-- [Tmux Wiki](https://github.com/tmux/tmux/wiki) - The official source for documentation and FAQs.
-- `man tmux` - The comprehensive manual page.
+
+- [tmux Wiki](https://github.com/tmux/tmux/wiki) - The official documentation and FAQ.
+- [tmux(1)](https://man7.org/linux/man-pages/man1/tmux.1.html) - The manual page: every command and option.
 
 ### Related Tools & Alternatives
-- [tmate](https://tmate.io/) - Instant terminal sharing based on tmux.
-- [tmux-resurrect](https://github.com/tmux-plugins/tmux-resurrect) - Plugin to persist sessions across system reboots.
+
+- [tmate](https://github.com/tmate-io/tmate) - Terminal sharing built on `tmux`; sessions relay through tmate's servers unless you host your own.
+- [tmux-resurrect](https://github.com/tmux-plugins/tmux-resurrect) - Saves and restores a session's layout and programs across reboots.
 
 ### Deep Dives
-- [The Tao of Tmux](https://leanpub.com/the-tao-of-tmux/read) - A philosophical and technical deep dive into tmux workflows.
+
+- [The Tao of Tmux](https://leanpub.com/the-tao-of-tmux/read) - A free book on `tmux` concepts and workflows.

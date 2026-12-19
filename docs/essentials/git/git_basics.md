@@ -1,7 +1,7 @@
 ---
 date: "2026-02-20 22:43"
 title: "Git for Beginners: Init, Commit & Your First Repo"
-description: Learn Git fundamentals for platform engineers. Install Git, create your first repository, understand the three states, and start tracking your scripts professionally.
+description: "Git fundamentals for platform engineers: install Git, create a first repository, learn the three states, undo mistakes safely, and keep secrets out."
 ---
 
 # Git Basics - Your First Repository
@@ -34,29 +34,31 @@ description: Learn Git fundamentals for platform engineers. Install Git, create 
     </div>
 <!-- PATHWAY_ROADMAP:END -->
 
-You're managing three versions of the same backup script: `backup.sh`, `backup_v2.sh`, and `backup_FINAL_USE_THIS_ONE.sh`. Last week, someone ran the wrong version in production. You spent an hour figuring out which one was actually deployed. **This is why professional engineers use version control.**
+Operational scripts without version control drift into `backup.sh`, `backup_v2.sh`, and `backup_FINAL_USE_THIS_ONE.sh`, until someone runs the wrong one in production and an hour goes into working out which version was actually deployed. **Version control ends that.**
 
-Whether you're writing BASH scripts, Python automation, Perl utilities, or managing infrastructure as code (Terraform, Ansible, Kubernetes manifests), version control is the difference between amateur hour and professional engineering.
+The same holds for Bash scripts, Python automation, and infrastructure as code (IaC: Terraform, Ansible, Kubernetes manifests): every change gets an author, a date, a reason, and a way back. This page installs Git, creates a first repository, explains the three states a change moves through, covers the everyday undo and history commands, and closes with the mistakes worth preventing, starting with committed secrets.
 
 ## What Git Is (And Why You Need It)
 
 Git is a **distributed version control system**. In plain English: it tracks every change you make to your files, who made it, when, and why. Think of it as an unlimited undo button combined with a time machine for your code.
 
-Under the hood, Git manages these changes as a **Directed Acyclic Graph (DAG)** of commits. Each commit points to its parent(s), creating a verifiable history that never loses data. You can learn more about how [tree structures work](https://cs.bradpenney.io/essentials/trees_basics/) on our computer science fundamentals site.
+Under the hood, Git manages these changes as a **Directed Acyclic Graph (DAG)** of commits. Each commit points to its parent(s) and is identified by a hash of its contents, so history is tamper-evident: change an old commit and every later hash changes. Committed work is hard to lose; *uncommitted* work is not, as the undo section below shows. [Trees](https://cs.bradpenney.io/essentials/trees_basics/) on the Computer Science site covers the structure (a commit's file snapshot is a tree; the history is a DAG).
 
 **For platform engineers, Git solves real problems:**
 
-- **No more file versioning chaos**: One file, complete history, no `script_v2_final.sh` madness
-- **Collaboration without conflicts**: Multiple people can work on the same scripts without overwriting each other
+- **No more file versioning chaos**: One file, complete history, no `script_v2_final.sh` sprawl
+- **Collaboration without overwriting**: Multiple people can work on the same scripts, and Git flags genuine conflicts instead of silently keeping the last save
 - **Audit trail**: Know exactly who changed what configuration and when (critical for compliance and incident response)
 - **Safe experimentation**: Try changes in isolation, roll back if they break production
 - **Sharing and backup**: Your code lives on remote servers (GitHub, GitLab), not just your laptop
 
 ## Quick Start: Your First Repository
 
-Let's get you productive in 5 minutes. We'll version control a script you're already working on.
+The fastest way in is to put one existing script under version control.
 
 ### Installation
+
+Git is in every major package manager; this page assumes Git 2.23 or later (for `git restore`), so check with `git --version`.
 
 === ":material-linux: Linux"
 
@@ -100,11 +102,10 @@ Let's get you productive in 5 minutes. We'll version control a script you're alr
         **Critical post-installation configuration:**
 
         ```bash title="Configure Line Endings" linenums="1"
-        git config --global core.autocrlf input  # (2)!
+        git config --global core.autocrlf input  # (1)!
         ```
 
-        1. **Line ending settings matter!** Windows uses CRLF (`\r\n`), Linux/macOS use LF (`\n`). Wrong settings cause spurious diffs and break shell scripts when deployed to Linux servers. "Checkout as-is, commit Unix-style" ensures scripts work on Linux.
-        2. `core.autocrlf input` means: leave files alone when checking out, but convert CRLF to LF when committing. This prevents Windows line endings from breaking scripts on Linux servers.
+        1. Windows uses CRLF (`\r\n`) line endings, Linux and macOS use LF (`\n`); the wrong setting causes spurious diffs and breaks shell scripts deployed to Linux servers. `core.autocrlf input` (the installer's "Checkout as-is, commit Unix-style" option) means: leave files alone when checking out, but convert CRLF to LF when committing. This prevents Windows line endings from breaking scripts on Linux servers. A per-repository `.gitattributes` file with `* text=auto eol=lf` is more robust still, because it travels with the repository and applies to every contributor regardless of their settings.
 
     === ":material-linux: WSL2 (Linux Subsystem)"
 
@@ -134,41 +135,41 @@ git config --global user.name "Your Name"  # (1)!
 git config --global user.email "you@example.com"  # (2)!
 ```
 
-1. Your name appears in commit history - use your real name for professional work
-2. Your email links commits to your GitHub/GitLab account
+1. Your name appears in commit history; use your real name for professional work
+2. Your email links commits to your GitHub or GitLab account
 
 ### Create Your First Repository
 
-Let's version control an existing script:
+With identity set, an existing script goes under version control in four commands:
 
 ```bash title="Initialize a Git Repository" linenums="1"
 cd ~/scripts  # (1)!
-git init  # (2)!
+git init -b main  # (2)!
 git add backup.sh  # (3)!
 git commit -m "Initial commit: backup script v1"  # (4)!
 ```
 
 1. Navigate to your scripts directory
-2. Initialize Git - creates a `.git` folder to track history
-3. Stage the file - tell Git you want to track this file
-4. Commit - save a snapshot with a descriptive message
+2. Initialize Git: creates a `.git` folder to track history. `-b main` names the first branch; without it, Git uses `init.defaultBranch` from your config, or `master` with a hint if that's unset (set it once with `git config --global init.defaultBranch main`)
+3. Stage the file: tell Git to include it in the next commit
+4. Commit: save a snapshot with a descriptive message
 
 ![Running git init, git add, and git commit on a real script, showing Git's actual output at each step](../../images/terminal/git_init_commit.gif)
 
-**Congratulations!** You just created your first Git repository. Your script is now version controlled.
+The script is now version controlled, with one commit of history.
 
 ## Understanding What Just Happened: The Three States
 
-You just ran `git add` and then `git commit`, but **why two commands?** Why not just one "save" command like every other tool you use?
+That took `git add` and then `git commit`: **why two commands** instead of one "save"?
 
-This is where Git is different - and understanding why makes you dangerous (in a good way). Git moves files through **three distinct states**, giving you precise control over what gets saved and when. This isn't complexity for complexity's sake - it's what lets you stage related changes together, review before committing, and maintain a clean history.
+Git moves changes through **three distinct states**, which gives precise control over what gets saved and when. The extra step is what lets related changes be staged together, reviewed before committing, and kept in a clean history.
 
 **What you just did:**
 
-1. `git add backup.sh` - Moved the file from **Modified** to **Staged** (marked it for inclusion)
-2. `git commit` - Moved it from **Staged** to **Committed** (permanently saved in history)
+1. `git add backup.sh`: moved the file from **Modified** to **Staged** (marked it for inclusion)
+2. `git commit`: moved it from **Staged** to **Committed** (saved in history)
 
-Let's understand these states properly:
+Each state has its own command and its own purpose:
 
 <figure markdown>
 ![The three states of a change in Git. Modified: changes you made in the working directory. git add moves them to Staged, in the staging area, ready to commit. git commit moves them to Committed, saved in the repository's history. git checkout brings a committed version back into the working directory.](../../images/git_basics/three_states.svg){ width="900" }
@@ -206,19 +207,19 @@ Let's understand these states properly:
 
     ---
 
-    **What it means:** Changes are permanently saved in Git's history.
+    **What it means:** Changes are saved in Git's history.
 
     ```bash title="Commit Changes" linenums="1"
     git commit -m "Add error handling to deploy script"
     ```
 
-    **In your workflow:** This version is saved forever. You can always return to it.
+    **In your workflow:** You can return to this version at any time, as long as a branch or tag still leads to it.
 
 </div>
 
 ## Common Scenarios for Platform Engineers
 
-Let's walk through real situations you'll encounter daily.
+Three situations come up constantly: tracking scripts, undoing mistakes, and reading history.
 
 === ":material-script-text: Tracking Script Changes"
 
@@ -240,7 +241,7 @@ Let's walk through real situations you'll encounter daily.
 
 === ":material-undo: Undoing Mistakes"
 
-    You made changes and broke the script. Git provides safety nets:
+    Git has a safe undo for each stage, and one of them deletes work for good:
 
     ```bash title="Undo Commands" linenums="1"
     # Discard local changes (before staging)
@@ -256,10 +257,10 @@ Let's walk through real situations you'll encounter daily.
     git reset --soft HEAD~1  # (4)!
     ```
 
-    1. Throw away local edits, go back to last committed version
-    2. Remove file from staging area but keep your local changes
-    3. Modify the most recent commit (message or add more files)
-    4. Uncommit but keep files in staging area - useful if you committed too early
+    1. Throw away local edits and go back to the last committed version. **This is permanent:** changes that were never staged or committed were never stored in Git, so nothing can bring them back (the same goes for `git reset --hard` and `git checkout -- <file>`)
+    2. Remove the file from the staging area but keep your local changes
+    3. Replace the most recent commit (new message, or more files). Only do this before pushing: it rewrites the commit, and anyone who already pulled it will diverge
+    4. Uncommit but keep the changes staged: useful after committing too early, again before pushing
 
 === ":material-timeline-text: Viewing History"
 
@@ -281,12 +282,12 @@ Let's walk through real situations you'll encounter daily.
 
     1. Shows commit history with messages, authors, dates
     2. Shows actual code changes in each commit
-    3. Line-by-line attribution - most useful when working with teammates (we'll cover this more in [Git Collaboration](git_collaboration.md))
-    4. Find commits mentioning "firewall" - great for incident investigation
+    3. Line-by-line attribution, most useful with teammates (more in [Git Collaboration](git_collaboration.md))
+    4. Find commits mentioning "firewall", useful during incident investigation
 
 ## Avoiding Common Pitfalls
 
-Three mistakes account for most of the "how do I undo this" panic new Git users hit in their first month — all three are prevented, not fixed after the fact:
+Three habits prevent most early Git trouble. The first matters most, because a committed secret can't be fully undone:
 
 <div class="grid cards" markdown>
 
@@ -294,9 +295,9 @@ Three mistakes account for most of the "how do I undo this" panic new Git users 
 
     ---
 
-    **The problem:** Credentials, API keys, and passwords in Git history are a security nightmare.
+    **The problem:** Credentials, API keys, and passwords in Git history are readable by everyone who ever clones the repository.
 
-    **The solution:** Use `.gitignore` to prevent secret files from being tracked.
+    **The prevention:** Use `.gitignore` to keep secret files from being tracked, and a secret scanner such as [`gitleaks`](https://github.com/gitleaks/gitleaks) in a pre-commit hook to catch the ones that slip through.
 
     ```text title="Add to .gitignore" linenums="1"
     # Secrets and credentials
@@ -307,13 +308,13 @@ Three mistakes account for most of the "how do I undo this" panic new Git users 
     config/secrets.yml
     ```
 
-    **Why this matters:** Once committed, secrets are in history forever (even if you delete the file later). Use `.gitignore` BEFORE you commit.
+    **Why this matters:** Once committed, a secret stays in history even if the file is deleted later, and `.gitignore` doesn't untrack a file that's already committed (`git rm --cached <file>` stops tracking it). If a secret was committed, **rotate it first**: revoke it and issue a new one, because it must be assumed copied. Rewriting history afterward with [`git filter-repo`](https://github.com/newren/git-filter-repo) removes it from the repository, but not from existing clones, forks, or caches ([GitHub's guide](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)).
 
 -   :material-message-text: **Write Meaningful Commit Messages**
 
     ---
 
-    **The problem:** "Fixed stuff" doesn't help anyone (including future you).
+    **The problem:** "Fixed stuff" doesn't help anyone, including the author six months later.
 
     ```text title="Good Commit Message Example"
     feat: add retry logic to backup script
@@ -325,13 +326,13 @@ Three mistakes account for most of the "how do I undo this" panic new Git users 
     Resolves ticket OPS-1234
     ```
 
-    **The format:** First line = summary (50 chars max). Body = why you made this change.
+    **The format:** First line is a summary of about 50 characters, the convention Git's own tools are built around. The body explains *why* the change was made. (The `feat:` prefix follows [Conventional Commits](https://www.conventionalcommits.org/), a convention some teams use.)
 
 -   :material-folder-alert: **Use .gitignore Strategically**
 
     ---
 
-    **The problem:** You don't want temporary files, logs, or build artifacts in version control.
+    **The problem:** Temporary files, logs, and build artifacts don't belong in version control.
 
     ```text title=".gitignore Example" linenums="1"
     # Python
@@ -357,65 +358,9 @@ Three mistakes account for most of the "how do I undo this" panic new Git users 
 
 </div>
 
-## Practice Problems
-
-??? question "Practice Problem 1: Undoing Staged Changes"
-
-    You accidentally ran `git add .` and included a file named `database_password.txt`. The file is now staged. How do you remove it from the staging area WITHOUT deleting the file from your disk?
-
-    ??? tip "Answer"
-
-        ```bash
-        git restore --staged database_password.txt
-        ```
-
-        This moves the file from **Staged** back to **Modified** state. The file remains on disk, but Git won't include it in the next commit. You should immediately add it to `.gitignore`.
-
-??? question "Practice Problem 2: Viewing History"
-
-    Someone changed the backup script last week and it's been failing ever since. How do you find out who changed it and what they modified?
-
-    ??? tip "Answer"
-
-        ```bash
-        # See recent commits for this file
-        git log backup.sh
-
-        # See the actual changes
-        git log -p backup.sh
-
-        # See line-by-line attribution
-        git blame backup.sh
-        ```
-
-        `git log` shows who committed what and when. `git log -p` shows the actual code changes. `git blame` shows who wrote each line currently in the file (most useful for team collaboration - covered in detail in [Git Collaboration](git_collaboration.md)).
-
-??? question "Practice Problem 3: Undoing a Committed Change"
-
-    You committed a change to `cleanup.sh`, but it's causing problems. You haven't pushed it yet. How do you undo the commit but keep your file changes so you can fix them?
-
-    ??? tip "Answer"
-
-        ```bash
-        git reset --soft HEAD~1
-        ```
-
-        This undoes the most recent commit but leaves your changes in the staging area. You can now edit the file, fix the problem, and commit again. Use `--soft` to keep changes staged, or `--mixed` to unstage them (but still keep file changes).
-
-## Key Takeaways
-
-| Concept | What It Means | Why It Matters |
-|:--------|:--------------|:---------------|
-| **Repository** | A project tracked by Git (the `.git` folder) | Your scripts/configs have complete history |
-| **Modified** | Changed files in working directory | Unsaved edits - you're still working |
-| **Staged** | Files marked for the next commit | Precise control over what gets saved |
-| **Committed** | Permanently saved in Git history | Safe snapshot you can always return to |
-| **Remote** | Repository on GitHub/GitLab/etc | Collaboration and backup |
-| **Clone** | Download a repository copy | Get teammates' code with full history |
-| **Pull** | Get latest changes from remote | Stay in sync with team |
-| **Push** | Send your commits to remote | Share your work with team |
-
 ## Quick Reference
+
+The commands from this page, plus the remote basics from the next one, in one block:
 
 ```bash title="Essential Git Commands" linenums="1"
 # Setup
@@ -445,20 +390,82 @@ git push origin main              # Share your changes
 git remote -v                     # See remote repositories
 ```
 
+## Practice Problems
+
+??? question "Practice Problem 1: Undoing Staged Changes"
+
+    You accidentally ran `git add .` and included a file named `database_password.txt`. The file is now staged. How do you remove it from the staging area WITHOUT deleting the file from your disk?
+
+    ??? tip "Solution"
+
+        ```bash
+        git restore --staged database_password.txt
+        ```
+
+        This moves the file back out of the staging area. The file remains on disk, but Git won't include it in the next commit. Add it to `.gitignore` straight away so the next `git add .` doesn't pick it up again.
+
+??? question "Practice Problem 2: Viewing History"
+
+    Someone changed the backup script last week and it's been failing ever since. How do you find out who changed it and what they modified?
+
+    ??? tip "Solution"
+
+        ```bash
+        # See recent commits for this file
+        git log backup.sh
+
+        # See the actual changes
+        git log -p backup.sh
+
+        # See line-by-line attribution
+        git blame backup.sh
+        ```
+
+        `git log` shows who committed what and when. `git log -p` shows the actual code changes. `git blame` shows who wrote each line currently in the file (most useful for team collaboration, covered in [Git Collaboration](git_collaboration.md)).
+
+??? question "Practice Problem 3: Undoing a Committed Change"
+
+    You committed a change to `cleanup.sh`, but it's causing problems. You haven't pushed it yet. How do you undo the commit but keep your file changes so you can fix them?
+
+    ??? tip "Solution"
+
+        ```bash
+        git reset --soft HEAD~1
+        ```
+
+        This undoes the most recent commit but leaves your changes in the staging area. You can now edit the file, fix the problem, and commit again. Use `--soft` to keep changes staged, or `--mixed` to unstage them (but still keep file changes).
+
+## Key Takeaways
+
+| Concept | What It Means | Why It Matters |
+|:--------|:--------------|:---------------|
+| **Repository** | A project tracked by Git (the `.git` folder) | Your scripts/configs have complete history |
+| **Modified** | Changed files in working directory | Unsaved edits: `git restore` discards them for good |
+| **Staged** | Files marked for the next commit | Precise control over what gets saved |
+| **Committed** | Saved in Git history | A snapshot you can return to |
+| **Committed secret** | Stays in history after deletion | Rotate it first; then rewrite history with `git filter-repo` |
+| **Remote** | Repository on GitHub/GitLab/etc | Collaboration and backup |
+| **Clone** | Download a repository copy | Get teammates' code with full history |
+| **Pull** | Get latest changes from remote | Stay in sync with team |
+| **Push** | Send your commits to remote | Share your work with team |
+
 ## What's Next
 
-You've got version control basics down — init, add, commit, and the three states. **[Git Collaboration](git_collaboration.md)** covers working with remotes: clone, push, pull, and branching with a team. If you're following the [Debugging With Nothing But a Terminal](https://bradpenney.io/pathways/nothing-but-a-terminal) pathway, that's the same next step.
+- **[Git Collaboration](git_collaboration.md)** — working with remotes: clone, push, pull, and branching with a team.
 
 ## Further Reading
 
 ### Official Documentation
+
 - [Pro Git Book](https://git-scm.com/book/en/v2) - The comprehensive Git reference, free online
 - [Git Documentation](https://git-scm.com/doc) - Official docs and command reference
 
 ### Related Tools & Workflows
-- [GitHub Flow](https://docs.github.com/en/get-started/quickstart/github-flow) - Simple branch-based workflow for teams
+
+- [GitHub Flow](https://docs.github.com/en/get-started/using-github/github-flow) - Simple branch-based workflow for teams
 - [Pre-commit Hooks](https://pre-commit.com/) - Automate checks before commits (linting, security scans)
 
 ### Platform Engineering Context
-- [Infrastructure as Code Best Practices](https://www.terraform.io/docs/cloud/guides/recommended-practices/index.html) - Why version control matters for IaC
+
+- [Terraform Recommended Practices](https://developer.hashicorp.com/terraform/cloud-docs/recommended-practices) - Why version control matters for IaC
 - [The Twelve-Factor App](https://12factor.net/) - Modern app/platform engineering principles (includes version control)

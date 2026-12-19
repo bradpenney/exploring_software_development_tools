@@ -1,12 +1,12 @@
 ---
 date: "2026-08-05 12:15"
 title: "Dev Tools Essentials: Git, Data, and Terminal Diagnostics"
-description: "The daily tools that separate a working professional from someone still fighting their environment — Git fundamentals, HTTP debugging, JSON/YAML wrangling, regex, and reading a struggling server."
+description: "The daily terminal tools of platform work: Git fundamentals, HTTP debugging, JSON and YAML wrangling, regex, Vim basics, and reading a struggling server."
 ---
 
 # Essentials
 
-You already manage production systems. Essentials covers the tools you reach for constantly but never formally learned end to end — Git past "commit and push," seeing what's actually on the wire when an API call doesn't do what you expected, and the data and diagnostic tools an incident actually runs on.
+Essentials covers the tools platform work reaches for constantly but rarely teaches end to end: Git past "commit and push," seeing what's actually on the wire when an API call misbehaves, and the data and diagnostic tools an incident runs on. The articles are grouped by job:
 
 <div class="grid cards two-col" markdown>
 
@@ -26,13 +26,13 @@ You already manage production systems. Essentials covers the tools you reach for
 
     ---
 
-    **[jq: Parsing API Responses and Logs](jq_parsing_json.md)**, **[yq: Wrangling YAML Configs](yq_wrangling_yaml.md)**, and **[Regular Expressions for SREs](regex_for_sres.md)** — filtering JSON, editing YAML safely, and the six regex characters that solve most log-searching problems.
+    **[jq: Parsing API Responses and Logs](jq_parsing_json.md)**, **[yq: Wrangling YAML Configs](yq_wrangling_yaml.md)**, and **[Regular Expressions for SREs](regex_for_sres.md)** — filtering JSON, editing YAML safely, and the six regex characters behind most log searches.
 
 -   :material-console: **Surviving the Terminal**
 
     ---
 
-    **[Terminal Diagnostics](terminal_diagnostics.md)** and **[Vim Survival Mode](vim_survival_mode.md)** — the first-60-seconds incident checklist, and enough Vim to fix a config and get out alive.
+    **[Terminal Diagnostics](terminal_diagnostics.md)** and **[Vim Survival Mode](vim_survival_mode.md)** — the first-60-seconds incident checklist, and enough Vim to fix a config and get out.
 
 </div>
 
