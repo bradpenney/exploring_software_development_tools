@@ -23,7 +23,7 @@ description: "A feature-branch workflow for infrastructure as code: review and C
 
         [Start the deep dive →](../essentials/git/git_basics.md)
 
-    -   :material-console: __Debugging With Nothing But a Terminal__ — step 18 of 20
+    -   :material-console: __Debugging With Nothing But a Terminal__ — step 18 of 19
 
         ---
 

@@ -15,11 +15,11 @@ description: "Manage pull requests, watch CI, and query the GitHub API from the 
 
     <div class="grid cards" markdown>
 
-    -   :material-console: __Debugging With Nothing But a Terminal__ — step 19 of 20
+    -   :material-console: __Debugging With Nothing But a Terminal__ — step 19 of 19
 
         ---
 
-        ← [Git Workflows for Infrastructure](https://tools.bradpenney.io/efficiency/git_workflows/) · **you are here** · *GitHub Actions for SREs (coming soon)* →
+        ← [Git Workflows for Infrastructure](https://tools.bradpenney.io/efficiency/git_workflows/) · **you are here** · *(last step)* →
 
         [Start the pathway →](https://bradpenney.io/pathways/nothing-but-a-terminal)
 

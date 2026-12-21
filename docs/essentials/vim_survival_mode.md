@@ -15,7 +15,7 @@ description: "When vi is the only editor on a server, four steps (insert, escape
 
     <div class="grid cards" markdown>
 
-    -   :material-console: __Debugging With Nothing But a Terminal__ — step 12 of 20
+    -   :material-console: __Debugging With Nothing But a Terminal__ — step 12 of 19
 
         ---
 

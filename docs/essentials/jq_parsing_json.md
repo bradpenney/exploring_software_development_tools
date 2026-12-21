@@ -15,7 +15,7 @@ description: "jq does for JSON what sed, awk, and grep do for text: filter API r
 
     <div class="grid cards" markdown>
 
-    -   :material-console: __Debugging With Nothing But a Terminal__ — step 9 of 20
+    -   :material-console: __Debugging With Nothing But a Terminal__ — step 9 of 19
 
         ---
 

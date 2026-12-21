@@ -15,7 +15,7 @@ description: "Beyond ssh user@host: key-based auth done safely, ~/.ssh/config al
 
     <div class="grid cards" markdown>
 
-    -   :material-console: __Debugging With Nothing But a Terminal__ — step 1 of 20
+    -   :material-console: __Debugging With Nothing But a Terminal__ — step 1 of 19
 
         ---
 

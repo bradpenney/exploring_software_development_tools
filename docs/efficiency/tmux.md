@@ -15,7 +15,7 @@ description: "tmux keeps a session alive on the server when the connection break
 
     <div class="grid cards" markdown>
 
-    -   :material-console: __Debugging With Nothing But a Terminal__ — step 13 of 20
+    -   :material-console: __Debugging With Nothing But a Terminal__ — step 13 of 19
 
         ---
 

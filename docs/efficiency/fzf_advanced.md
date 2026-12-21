@@ -15,7 +15,7 @@ description: "fzf turns any list into an interactive picker: choose a pod, branc
 
     <div class="grid cards" markdown>
 
-    -   :material-console: __Debugging With Nothing But a Terminal__ — step 14 of 20
+    -   :material-console: __Debugging With Nothing But a Terminal__ — step 14 of 19
 
         ---
 

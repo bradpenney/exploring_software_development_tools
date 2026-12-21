@@ -15,7 +15,7 @@ description: "Six regex characters cover most log searches: find versions and st
 
     <div class="grid cards" markdown>
 
-    -   :material-console: __Debugging With Nothing But a Terminal__ — step 5 of 20
+    -   :material-console: __Debugging With Nothing But a Terminal__ — step 5 of 19
 
         ---
 

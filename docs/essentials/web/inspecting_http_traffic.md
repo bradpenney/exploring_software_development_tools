@@ -15,7 +15,7 @@ description: "See what's really on the wire with curl -v and browser DevTools: h
 
     <div class="grid cards two-col" markdown>
 
-    -   :material-web: __How APIs Actually Work__ — step 6 of 11
+    -   :material-web: __How APIs Actually Work__ — step 6 of 10
 
         ---
 
@@ -23,7 +23,7 @@ description: "See what's really on the wire with curl -v and browser DevTools: h
 
         [Start the pathway →](https://bradpenney.io/pathways/how-apis-work)
 
-    -   :material-console: __Debugging With Nothing But a Terminal__ — step 7 of 20
+    -   :material-console: __Debugging With Nothing But a Terminal__ — step 7 of 19
 
         ---
 

@@ -1,0 +1,21 @@
+[
+  {
+    "slug": "git-essentials",
+    "title": "Git Essentials",
+    "icon": ":material-source-repository:",
+    "steps": [
+      {
+        "title": "Git Basics",
+        "path": "essentials/git/git_basics.md"
+      },
+      {
+        "title": "Git Collaboration",
+        "path": "essentials/git/git_collaboration.md"
+      },
+      {
+        "title": "Git Workflows for Infrastructure",
+        "path": "efficiency/git_workflows.md"
+      }
+    ]
+  }
+]

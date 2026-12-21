@@ -15,7 +15,7 @@ description: "yq brings jq-style filters to YAML: audit Kubernetes manifests, me
 
     <div class="grid cards" markdown>
 
-    -   :material-console: __Debugging With Nothing But a Terminal__ — step 11 of 20
+    -   :material-console: __Debugging With Nothing But a Terminal__ — step 11 of 19
 
         ---
 

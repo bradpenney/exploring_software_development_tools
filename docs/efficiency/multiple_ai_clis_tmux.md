@@ -15,7 +15,7 @@ description: "Run two AI CLIs side by side in tmux, paste one model's answer int
 
     <div class="grid cards" markdown>
 
-    -   :material-console: __Debugging With Nothing But a Terminal__ — step 15 of 20
+    -   :material-console: __Debugging With Nothing But a Terminal__ — step 15 of 19
 
         ---
 

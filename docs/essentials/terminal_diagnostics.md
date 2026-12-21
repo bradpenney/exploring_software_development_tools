@@ -15,7 +15,7 @@ description: "Six checks in order (uptime, free, df, iostat, ss, dmesg) turn a v
 
     <div class="grid cards" markdown>
 
-    -   :material-console: __Debugging With Nothing But a Terminal__ — step 2 of 20
+    -   :material-console: __Debugging With Nothing But a Terminal__ — step 2 of 19
 
         ---
 

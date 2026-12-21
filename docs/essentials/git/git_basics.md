@@ -23,7 +23,7 @@ description: "Git fundamentals for platform engineers: install Git, create a fir
 
         [Start the deep dive →](git_basics.md)
 
-    -   :material-console: __Debugging With Nothing But a Terminal__ — step 16 of 20
+    -   :material-console: __Debugging With Nothing But a Terminal__ — step 16 of 19
 
         ---
 
