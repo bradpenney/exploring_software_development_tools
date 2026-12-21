@@ -89,13 +89,7 @@ No traditional developer background is assumed.
 
 ## Part of the BradPenney.io Network
 
-This site is part of a family of progressive technical learning resources:
-
-- [Exploring Linux](https://linux.bradpenney.io) — the commands and system these tools run on
-- [Exploring Networking](https://networking.bradpenney.io) — what to send with `curl` and how to read the response
-- [Exploring Kubernetes](https://k8s.bradpenney.io) — the platform whose JSON and YAML `jq` and `yq` spend their time on
-- [Exploring Python](https://python.bradpenney.io) — automation for what outgrows a shell one-liner
-- [Exploring Computer Science](https://cs.bradpenney.io) — the ideas underneath: parsers, regular expressions, the HTTP request lifecycle
+--8<-- "snippets/network.md"
 
 ---
 

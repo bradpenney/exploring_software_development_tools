@@ -1,0 +1,10 @@
+# This site's place in the bradpenney.io network. exploring-toolkit network build
+# turns it, with the toolkit's site registry, into snippets/network.md.
+id = "tools"
+
+[reasons]  # why this site links each sibling on its track; others use the registry blurb
+linux = "the commands and system these tools run on"
+networking = "what to send with `curl` and how to read the response"
+kubernetes = "the platform whose JSON and YAML `jq` and `yq` spend their time on"
+python = "automation for what outgrows a shell one-liner"
+cs = "the ideas underneath, such as parsers, regular expressions and the HTTP request lifecycle"
