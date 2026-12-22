@@ -1,0 +1,203 @@
+{
+    "version": "https://jsonfeed.org/version/1.1",
+    "title": "Exploring Software Development Tools",
+    "home_page_url": "https://tools.bradpenney.io/",
+    "feed_url": "https://tools.bradpenney.io/feed_json_created.json",
+    "description": "Essential tools for SREs and platform engineers \u2014 Git, jq, yq, terminal IDEs, and productivity tooling that removes friction from infrastructure work.",
+    "icon": "https://tools.bradpenney.io/images/exploring_software_development_tools.png",
+    "authors": [
+        {
+            "name": "Brad Penney"
+        }
+    ],
+    "language": "en",
+    "items": [
+        {
+            "id": "https://tools.bradpenney.io/essentials/overview/",
+            "url": "https://tools.bradpenney.io/essentials/overview/",
+            "title": "Overview",
+            "content_html": "The daily terminal tools of platform work: Git fundamentals, HTTP debugging, JSON and YAML wrangling, regex, Vim basics, and reading a struggling server.",
+            "image": null,
+            "date_modified": "2026-12-22T01:08:04-04:00",
+            "date_published": "2026-08-05T12:15:00-03:00",
+            "authors": [],
+            "tags": []
+        },
+        {
+            "id": "https://tools.bradpenney.io/efficiency/overview/",
+            "url": "https://tools.bradpenney.io/efficiency/overview/",
+            "title": "Overview",
+            "content_html": "Terminal workflows for platform engineers: SSH config and jump hosts, persistent tmux sessions, fuzzy pickers, Git workflows for infrastructure, and gh.",
+            "image": null,
+            "date_modified": "2026-12-22T01:08:04-04:00",
+            "date_published": "2026-08-05T12:00:00-03:00",
+            "authors": [],
+            "tags": []
+        },
+        {
+            "id": "https://tools.bradpenney.io/efficiency/github_cli/",
+            "url": "https://tools.bradpenney.io/efficiency/github_cli/",
+            "title": "GitHub CLI (gh)",
+            "content_html": "Manage pull requests, watch CI, and query the GitHub API from the shell with gh: scriptable, pipeable into jq, and authenticated with least privilege.",
+            "image": null,
+            "date_modified": "2026-12-22T01:08:04-04:00",
+            "date_published": "2026-08-05T11:30:00-03:00",
+            "authors": [],
+            "tags": []
+        },
+        {
+            "id": "https://tools.bradpenney.io/efficiency/git_workflows/",
+            "url": "https://tools.bradpenney.io/efficiency/git_workflows/",
+            "title": "Git Workflows",
+            "content_html": "A feature-branch workflow for infrastructure as code: review and CI before production, a protected main, safe reverts, and validating YAML after conflicts.",
+            "image": null,
+            "date_modified": "2026-12-22T01:08:04-04:00",
+            "date_published": "2026-08-05T11:15:00-03:00",
+            "authors": [],
+            "tags": []
+        },
+        {
+            "id": "https://tools.bradpenney.io/efficiency/multiple_ai_clis_tmux/",
+            "url": "https://tools.bradpenney.io/efficiency/multiple_ai_clis_tmux/",
+            "title": "Multiple AI CLIs, One tmux Session",
+            "content_html": "Run two AI CLIs side by side in tmux, paste one model's answer into the other for review, and keep agents away from credentials and production data.",
+            "image": null,
+            "date_modified": "2026-12-22T01:08:04-04:00",
+            "date_published": "2026-08-05T11:00:00-03:00",
+            "authors": [],
+            "tags": []
+        },
+        {
+            "id": "https://tools.bradpenney.io/efficiency/fzf_advanced/",
+            "url": "https://tools.bradpenney.io/efficiency/fzf_advanced/",
+            "title": "FZF Mastery",
+            "content_html": "fzf turns any list into an interactive picker: choose a pod, branch, file or process by typing a few letters, then hand the selection to the next command.",
+            "image": null,
+            "date_modified": "2026-12-22T01:08:04-04:00",
+            "date_published": "2026-08-05T10:45:00-03:00",
+            "authors": [],
+            "tags": []
+        },
+        {
+            "id": "https://tools.bradpenney.io/efficiency/tmux/",
+            "url": "https://tools.bradpenney.io/efficiency/tmux/",
+            "title": "Terminal Multiplexing (tmux)",
+            "content_html": "tmux keeps a session alive on the server when the connection breaks: sessions, windows and panes for risky operations, incident layouts, and shared debugging.",
+            "image": null,
+            "date_modified": "2026-12-22T01:08:04-04:00",
+            "date_published": "2026-08-05T10:30:00-03:00",
+            "authors": [],
+            "tags": []
+        },
+        {
+            "id": "https://tools.bradpenney.io/essentials/vim_survival_mode/",
+            "url": "https://tools.bradpenney.io/essentials/vim_survival_mode/",
+            "title": "Vim Survival Mode",
+            "content_html": "When vi is the only editor on a server, four steps (insert, escape, save, quit) get a fix in and out, without the rest of Vim's learning curve.",
+            "image": null,
+            "date_modified": "2026-12-22T01:08:04-04:00",
+            "date_published": "2026-08-05T10:15:00-03:00",
+            "authors": [],
+            "tags": []
+        },
+        {
+            "id": "https://tools.bradpenney.io/essentials/yq_wrangling_yaml/",
+            "url": "https://tools.bradpenney.io/essentials/yq_wrangling_yaml/",
+            "title": "yq: Wrangling YAML Configs",
+            "content_html": "yq brings jq-style filters to YAML: audit Kubernetes manifests, merge config overlays, and edit indentation-sensitive files safely in place.",
+            "image": null,
+            "date_modified": "2026-12-22T01:08:04-04:00",
+            "date_published": "2026-08-05T10:00:00-03:00",
+            "authors": [],
+            "tags": []
+        },
+        {
+            "id": "https://tools.bradpenney.io/essentials/jq_parsing_json/",
+            "url": "https://tools.bradpenney.io/essentials/jq_parsing_json/",
+            "title": "jq: Parsing API Responses and Logs",
+            "content_html": "jq does for JSON what sed, awk, and grep do for text: filter API responses, Kubernetes output, and structured logs mid-incident without wrestling raw text.",
+            "image": null,
+            "date_modified": "2026-12-22T01:08:04-04:00",
+            "date_published": "2026-08-05T09:45:00-03:00",
+            "authors": [],
+            "tags": []
+        },
+        {
+            "id": "https://tools.bradpenney.io/essentials/regex_for_sres/",
+            "url": "https://tools.bradpenney.io/essentials/regex_for_sres/",
+            "title": "Regular Expressions for SREs",
+            "content_html": "Six regex characters cover most log searches: find versions and status codes, exclude noise, and rewrite text with grep, sed, and capture groups.",
+            "image": null,
+            "date_modified": "2026-12-22T01:08:04-04:00",
+            "date_published": "2026-08-05T09:30:00-03:00",
+            "authors": [],
+            "tags": []
+        },
+        {
+            "id": "https://tools.bradpenney.io/essentials/terminal_diagnostics/",
+            "url": "https://tools.bradpenney.io/essentials/terminal_diagnostics/",
+            "title": "Terminal Diagnostics",
+            "content_html": "Six checks in order (uptime, free, df, iostat, ss, dmesg) turn a vague 'something's slow' into a specific bottleneck within a minute of logging in.",
+            "image": null,
+            "date_modified": "2026-12-22T01:08:04-04:00",
+            "date_published": "2026-08-05T09:15:00-03:00",
+            "authors": [],
+            "tags": []
+        },
+        {
+            "id": "https://tools.bradpenney.io/efficiency/ssh_mastery/",
+            "url": "https://tools.bradpenney.io/efficiency/ssh_mastery/",
+            "title": "SSH Mastery",
+            "content_html": "Beyond ssh user@host: key-based auth done safely, ~/.ssh/config aliases, ProxyJump through bastions, connection reuse, and the shortcuts worth knowing.",
+            "image": null,
+            "date_modified": "2026-12-22T01:08:04-04:00",
+            "date_published": "2026-08-05T09:00:00-03:00",
+            "authors": [],
+            "tags": []
+        },
+        {
+            "id": "https://tools.bradpenney.io/essentials/web/inspecting_http_traffic/",
+            "url": "https://tools.bradpenney.io/essentials/web/inspecting_http_traffic/",
+            "title": "Seeing API Traffic: curl -v and the Network Tab",
+            "content_html": "See what's really on the wire with curl -v and browser DevTools: headers, TLS, redirects, timing and preflights, without leaking the tokens they print.",
+            "image": null,
+            "date_modified": "2026-12-22T01:08:04-04:00",
+            "date_published": "2026-06-21T12:00:00-03:00",
+            "authors": [],
+            "tags": []
+        },
+        {
+            "id": "https://tools.bradpenney.io/essentials/git/git_basics/",
+            "url": "https://tools.bradpenney.io/essentials/git/git_basics/",
+            "title": "Git Basics",
+            "content_html": "Git fundamentals for platform engineers: install Git, create a first repository, learn the three states, undo mistakes safely, and keep secrets out.",
+            "image": null,
+            "date_modified": "2026-12-22T01:08:04-04:00",
+            "date_published": "2026-02-20T22:43:00-04:00",
+            "authors": [],
+            "tags": []
+        },
+        {
+            "id": "https://tools.bradpenney.io/essentials/git/git_collaboration/",
+            "url": "https://tools.bradpenney.io/essentials/git/git_collaboration/",
+            "title": "Git Collaboration",
+            "content_html": "Collaborating with Git: clone repositories, branch, push and pull safely, resolve conflicts, and keep secrets and force-pushes away from shared history.",
+            "image": null,
+            "date_modified": "2026-12-22T01:08:04-04:00",
+            "date_published": "2026-02-20T22:43:00-04:00",
+            "authors": [],
+            "tags": []
+        },
+        {
+            "id": "https://tools.bradpenney.io/",
+            "url": "https://tools.bradpenney.io/",
+            "title": "Home",
+            "content_html": "Practical guides to Git, jq, yq, SSH, tmux, fzf and the GitHub CLI for SREs and platform engineers: less fighting the tools, faster incident work.",
+            "image": null,
+            "date_modified": "2026-12-22T01:08:04-04:00",
+            "date_published": "2025-06-17T22:57:00-03:00",
+            "authors": [],
+            "tags": []
+        }
+    ]
+}

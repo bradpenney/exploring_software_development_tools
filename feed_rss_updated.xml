@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xml-stylesheet type="text/xsl" href="rss.xsl"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    
+    <title>Exploring Software Development Tools</title>
+    <description>Essential tools for SREs and platform engineers — Git, jq, yq, terminal IDEs, and productivity tooling that removes friction from infrastructure work.</description>
+    <link>https://tools.bradpenney.io/</link>
+    <atom:link href="https://tools.bradpenney.io/feed_rss_updated.xml" rel="self" type="application/rss+xml" />
+
+    
+    <managingEditor>Brad Penney</managingEditor>
+    
+    <language>en</language>
+
+    
+    <pubDate>Tue, 22 Dec 2026 01:08:42 -0000</pubDate>
+    <lastBuildDate>Tue, 22 Dec 2026 01:08:42 -0000</lastBuildDate>
+    <ttl>1440</ttl>
+
+    
+    <generator>MkDocs RSS plugin - v1.19.0</generator>
+
+    
+    
+    <image>
+      <url>https://tools.bradpenney.io/images/exploring_software_development_tools.png</url>
+      <title>Exploring Software Development Tools</title>
+      <link>https://tools.bradpenney.io/</link>
+    </image>
+    
+
+    
+    
+    <item>
+      <title>Home</title>
+      
+      
+      
+      
+        
+      
+      <description>Practical guides to Git, jq, yq, SSH, tmux, fzf and the GitHub CLI for SREs and platform engineers: less fighting the tools, faster incident work.</description>
+      <link>https://tools.bradpenney.io/</link>
+      <pubDate>Tue, 22 Dec 2026 01:08:04 -0400</pubDate>
+      <source url="https://tools.bradpenney.io/feed_rss_updated.xml">Exploring Software Development Tools</source>
+      
+      <guid isPermaLink="true">https://tools.bradpenney.io/</guid>
+      
+    </item>
+    
+    <item>
+      <title>FZF Mastery</title>
+      
+      
+      
+      
+        
+      
+      <description>fzf turns any list into an interactive picker: choose a pod, branch, file or process by typing a few letters, then hand the selection to the next command.</description>
+      <link>https://tools.bradpenney.io/efficiency/fzf_advanced/</link>
+      <pubDate>Tue, 22 Dec 2026 01:08:04 -0400</pubDate>
+      <source url="https://tools.bradpenney.io/feed_rss_updated.xml">Exploring Software Development Tools</source>
+      
+      <guid isPermaLink="true">https://tools.bradpenney.io/efficiency/fzf_advanced/</guid>
+      
+    </item>
+    
+    <item>
+      <title>Git Workflows</title>
+      
+      
+      
+      
+        
+      
+      <description>A feature-branch workflow for infrastructure as code: review and CI before production, a protected main, safe reverts, and validating YAML after conflicts.</description>
+      <link>https://tools.bradpenney.io/efficiency/git_workflows/</link>
+      <pubDate>Tue, 22 Dec 2026 01:08:04 -0400</pubDate>
+      <source url="https://tools.bradpenney.io/feed_rss_updated.xml">Exploring Software Development Tools</source>
+      
+      <guid isPermaLink="true">https://tools.bradpenney.io/efficiency/git_workflows/</guid>
+      
+    </item>
+    
+    <item>
+      <title>GitHub CLI (gh)</title>
+      
+      
+      
+      
+        
+      
+      <description>Manage pull requests, watch CI, and query the GitHub API from the shell with gh: scriptable, pipeable into jq, and authenticated with least privilege.</description>
+      <link>https://tools.bradpenney.io/efficiency/github_cli/</link>
+      <pubDate>Tue, 22 Dec 2026 01:08:04 -0400</pubDate>
+      <source url="https://tools.bradpenney.io/feed_rss_updated.xml">Exploring Software Development Tools</source>
+      
+      <guid isPermaLink="true">https://tools.bradpenney.io/efficiency/github_cli/</guid>
+      
+    </item>
+    
+    <item>
+      <title>Multiple AI CLIs, One tmux Session</title>
+      
+      
+      
+      
+        
+      
+      <description>Run two AI CLIs side by side in tmux, paste one model&#39;s answer into the other for review, and keep agents away from credentials and production data.</description>
+      <link>https://tools.bradpenney.io/efficiency/multiple_ai_clis_tmux/</link>
+      <pubDate>Tue, 22 Dec 2026 01:08:04 -0400</pubDate>
+      <source url="https://tools.bradpenney.io/feed_rss_updated.xml">Exploring Software Development Tools</source>
+      
+      <guid isPermaLink="true">https://tools.bradpenney.io/efficiency/multiple_ai_clis_tmux/</guid>
+      
+    </item>
+    
+    <item>
+      <title>Overview</title>
+      
+      
+      
+      
+        
+      
+      <description>Terminal workflows for platform engineers: SSH config and jump hosts, persistent tmux sessions, fuzzy pickers, Git workflows for infrastructure, and gh.</description>
+      <link>https://tools.bradpenney.io/efficiency/overview/</link>
+      <pubDate>Tue, 22 Dec 2026 01:08:04 -0400</pubDate>
+      <source url="https://tools.bradpenney.io/feed_rss_updated.xml">Exploring Software Development Tools</source>
+      
+      <guid isPermaLink="true">https://tools.bradpenney.io/efficiency/overview/</guid>
+      
+    </item>
+    
+    <item>
+      <title>SSH Mastery</title>
+      
+      
+      
+      
+        
+      
+      <description>Beyond ssh user@host: key-based auth done safely, ~/.ssh/config aliases, ProxyJump through bastions, connection reuse, and the shortcuts worth knowing.</description>
+      <link>https://tools.bradpenney.io/efficiency/ssh_mastery/</link>
+      <pubDate>Tue, 22 Dec 2026 01:08:04 -0400</pubDate>
+      <source url="https://tools.bradpenney.io/feed_rss_updated.xml">Exploring Software Development Tools</source>
+      
+      <guid isPermaLink="true">https://tools.bradpenney.io/efficiency/ssh_mastery/</guid>
+      
+    </item>
+    
+    <item>
+      <title>Terminal Multiplexing (tmux)</title>
+      
+      
+      
+      
+        
+      
+      <description>tmux keeps a session alive on the server when the connection breaks: sessions, windows and panes for risky operations, incident layouts, and shared debugging.</description>
+      <link>https://tools.bradpenney.io/efficiency/tmux/</link>
+      <pubDate>Tue, 22 Dec 2026 01:08:04 -0400</pubDate>
+      <source url="https://tools.bradpenney.io/feed_rss_updated.xml">Exploring Software Development Tools</source>
+      
+      <guid isPermaLink="true">https://tools.bradpenney.io/efficiency/tmux/</guid>
+      
+    </item>
+    
+    <item>
+      <title>jq: Parsing API Responses and Logs</title>
+      
+      
+      
+      
+        
+      
+      <description>jq does for JSON what sed, awk, and grep do for text: filter API responses, Kubernetes output, and structured logs mid-incident without wrestling raw text.</description>
+      <link>https://tools.bradpenney.io/essentials/jq_parsing_json/</link>
+      <pubDate>Tue, 22 Dec 2026 01:08:04 -0400</pubDate>
+      <source url="https://tools.bradpenney.io/feed_rss_updated.xml">Exploring Software Development Tools</source>
+      
+      <guid isPermaLink="true">https://tools.bradpenney.io/essentials/jq_parsing_json/</guid>
+      
+    </item>
+    
+    <item>
+      <title>Overview</title>
+      
+      
+      
+      
+        
+      
+      <description>The daily terminal tools of platform work: Git fundamentals, HTTP debugging, JSON and YAML wrangling, regex, Vim basics, and reading a struggling server.</description>
+      <link>https://tools.bradpenney.io/essentials/overview/</link>
+      <pubDate>Tue, 22 Dec 2026 01:08:04 -0400</pubDate>
+      <source url="https://tools.bradpenney.io/feed_rss_updated.xml">Exploring Software Development Tools</source>
+      
+      <guid isPermaLink="true">https://tools.bradpenney.io/essentials/overview/</guid>
+      
+    </item>
+    
+    <item>
+      <title>Regular Expressions for SREs</title>
+      
+      
+      
+      
+        
+      
+      <description>Six regex characters cover most log searches: find versions and status codes, exclude noise, and rewrite text with grep, sed, and capture groups.</description>
+      <link>https://tools.bradpenney.io/essentials/regex_for_sres/</link>
+      <pubDate>Tue, 22 Dec 2026 01:08:04 -0400</pubDate>
+      <source url="https://tools.bradpenney.io/feed_rss_updated.xml">Exploring Software Development Tools</source>
+      
+      <guid isPermaLink="true">https://tools.bradpenney.io/essentials/regex_for_sres/</guid>
+      
+    </item>
+    
+    <item>
+      <title>Terminal Diagnostics</title>
+      
+      
+      
+      
+        
+      
+      <description>Six checks in order (uptime, free, df, iostat, ss, dmesg) turn a vague &#39;something&#39;s slow&#39; into a specific bottleneck within a minute of logging in.</description>
+      <link>https://tools.bradpenney.io/essentials/terminal_diagnostics/</link>
+      <pubDate>Tue, 22 Dec 2026 01:08:04 -0400</pubDate>
+      <source url="https://tools.bradpenney.io/feed_rss_updated.xml">Exploring Software Development Tools</source>
+      
+      <guid isPermaLink="true">https://tools.bradpenney.io/essentials/terminal_diagnostics/</guid>
+      
+    </item>
+    
+    <item>
+      <title>Vim Survival Mode</title>
+      
+      
+      
+      
+        
+      
+      <description>When vi is the only editor on a server, four steps (insert, escape, save, quit) get a fix in and out, without the rest of Vim&#39;s learning curve.</description>
+      <link>https://tools.bradpenney.io/essentials/vim_survival_mode/</link>
+      <pubDate>Tue, 22 Dec 2026 01:08:04 -0400</pubDate>
+      <source url="https://tools.bradpenney.io/feed_rss_updated.xml">Exploring Software Development Tools</source>
+      
+      <guid isPermaLink="true">https://tools.bradpenney.io/essentials/vim_survival_mode/</guid>
+      
+    </item>
+    
+    <item>
+      <title>yq: Wrangling YAML Configs</title>
+      
+      
+      
+      
+        
+      
+      <description>yq brings jq-style filters to YAML: audit Kubernetes manifests, merge config overlays, and edit indentation-sensitive files safely in place.</description>
+      <link>https://tools.bradpenney.io/essentials/yq_wrangling_yaml/</link>
+      <pubDate>Tue, 22 Dec 2026 01:08:04 -0400</pubDate>
+      <source url="https://tools.bradpenney.io/feed_rss_updated.xml">Exploring Software Development Tools</source>
+      
+      <guid isPermaLink="true">https://tools.bradpenney.io/essentials/yq_wrangling_yaml/</guid>
+      
+    </item>
+    
+    <item>
+      <title>Git Basics</title>
+      
+      
+      
+      
+        
+      
+      <description>Git fundamentals for platform engineers: install Git, create a first repository, learn the three states, undo mistakes safely, and keep secrets out.</description>
+      <link>https://tools.bradpenney.io/essentials/git/git_basics/</link>
+      <pubDate>Tue, 22 Dec 2026 01:08:04 -0400</pubDate>
+      <source url="https://tools.bradpenney.io/feed_rss_updated.xml">Exploring Software Development Tools</source>
+      
+      <guid isPermaLink="true">https://tools.bradpenney.io/essentials/git/git_basics/</guid>
+      
+    </item>
+    
+    <item>
+      <title>Git Collaboration</title>
+      
+      
+      
+      
+        
+      
+      <description>Collaborating with Git: clone repositories, branch, push and pull safely, resolve conflicts, and keep secrets and force-pushes away from shared history.</description>
+      <link>https://tools.bradpenney.io/essentials/git/git_collaboration/</link>
+      <pubDate>Tue, 22 Dec 2026 01:08:04 -0400</pubDate>
+      <source url="https://tools.bradpenney.io/feed_rss_updated.xml">Exploring Software Development Tools</source>
+      
+      <guid isPermaLink="true">https://tools.bradpenney.io/essentials/git/git_collaboration/</guid>
+      
+    </item>
+    
+    <item>
+      <title>Seeing API Traffic: curl -v and the Network Tab</title>
+      
+      
+      
+      
+        
+      
+      <description>See what&#39;s really on the wire with curl -v and browser DevTools: headers, TLS, redirects, timing and preflights, without leaking the tokens they print.</description>
+      <link>https://tools.bradpenney.io/essentials/web/inspecting_http_traffic/</link>
+      <pubDate>Tue, 22 Dec 2026 01:08:04 -0400</pubDate>
+      <source url="https://tools.bradpenney.io/feed_rss_updated.xml">Exploring Software Development Tools</source>
+      
+      <guid isPermaLink="true">https://tools.bradpenney.io/essentials/web/inspecting_http_traffic/</guid>
+      
+    </item>
+    
+  </channel>
+</rss>
