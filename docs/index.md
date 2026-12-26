@@ -53,12 +53,6 @@ Content is organized by **urgency and job context**:
     - [Git Workflows](efficiency/git_workflows.md) - Branches and conflict resolution
     - [GitHub CLI (`gh`)](efficiency/github_cli.md) - PRs and CI without leaving the shell
 
--   :material-target: **🎯 Mastery** *(in progress)*
-
-    ---
-
-    Optional power tools. It will cover a full Neovim setup for remote work, advanced shell functions, automation with Makefiles and pre-commit hooks, and GitHub Actions for infrastructure CI/CD.
-
 </div>
 
 ## Deep Dives

@@ -45,5 +45,3 @@ Shell productivity, `direnv`, and remote editing will join this tier.
 ---
 
 Start with **[SSH Mastery](ssh_mastery.md)** if you're still typing full connection strings, or jump straight to **[Terminal Multiplexing with tmux](tmux.md)** if a dropped session just cost you work.
-
-After Efficiency, the **Mastery** tier *(in progress)* will cover turning manual work into automation: Git internals, Makefiles and pre-commit hooks, and CI-driven operations.
